@@ -39,7 +39,7 @@ To be continued.
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
-| `/email_verification/[EMAIL_ADDRESS]` | POST | Send a verification email |
+| `/email_verification/[EMAIL_ADDRESS]` | POST | Resend a verification email |
 | `/email_verification/[EMAIL_ADDRESS]/[VERIFICATION_TOKEN]` | GET | Verify volunteer's email |
 
 ##### Results
