@@ -44,6 +44,8 @@ The `POST` and `PUT` requests body must be JSON format and the `Content-Type` he
 
 ##### Response example
 
+###### Success
+
 ```
 HTTP/1.1 201 Created
 Content-Type: application/json;charset=UTF-8
@@ -53,6 +55,24 @@ Location: https://vms.app/api/v1.0/users/me
     "href": "https://vms.app/api/v1.0/users/me",
     "username": "jimlin",
     "access_token": "56f4da226eb22caa0633023bfdd402658e5c6501c972e83bfb2866f2112b103f"
+}
+```
+
+###### Failure example
+
+```
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Register",
+            "field": ["username", "password"],
+            "code": "missing_field"
+        }
+    ]
 }
 ```
 
