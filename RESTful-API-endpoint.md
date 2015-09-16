@@ -10,7 +10,7 @@ The `POST` and `PUT` requests body must be JSON format and the `Content-Type` he
 ## Endpoint on v1.0
 ### Volunteers account
 
-#### Register a new account
+#### 1. Register a new account
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -23,7 +23,7 @@ The `POST` and `PUT` requests body must be JSON format and the `Content-Type` he
 * `Content-Type: application/json`
 * `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
 
-###### Parameters
+###### Request
 
 ```
 {
@@ -54,7 +54,7 @@ Location: https://vms.app/api/v1.0/users/me
 {
     "href": "https://vms.app/api/v1.0/users/me",
     "username": "jimlin",
-    "access_token": "56f4da226eb22caa0633023bfdd402658e5c6501c972e83bfb2866f2112b103f"
+    "login_access_token": "56f4da226eb22caa0633023bfdd402658e5c6501c972e83bfb2866f2112b103f"
 }
 ```
 
@@ -76,15 +76,82 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
-#### Login and logout
+#### 2. Login
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
 | `/auth` | POST | Volunteer logs in the system |
-| `/auth/[SESSION_ID]` | DELETE | Volunteer logs out the system |
 
-##### Results
-To be continued.
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### Request
+
+```
+{
+    "username": "jimlin",
+    "password": "MYPASSW0RD"
+}
+```
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+Location: https://vms.app/api/v1.0/users/me
+
+{
+    "href": "https://vms.app/api/v1.0/users/me"
+    "login_access_token": "56f4da226eb22caa0633023bfdd402658e5c6501c972e83bfb2866f2112b103f"
+}
+```
+
+###### Failure
+
+If the volunteer's credential is wrong, it will show the following response:
+
+```
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Authentication failed",
+    "errors": [
+        {
+            "code": "incorrect_login_credentials"
+        }
+    ]
+}
+```
+
+```
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Register",
+            "field": ["username", "password"],
+            "code": "missing_field"
+        }
+    ]
+}
+```
+
+#### 3. Logout
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/auth/[AUTH_TOKEN]` | DELETE | Volunteer logs out the system |
 
 ### Authentication
 
@@ -92,10 +159,10 @@ To be continued.
 |--------|------|-----------|
 | `/users/me` | GET | Authenticate volunteer and get volunteer information |
 
-##### Results
-To be continued.
+##### Response example
 
-### Verify email address
+
+### 4. Verify email address
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -104,3 +171,6 @@ To be continued.
 
 ##### Results
 To be continued.
+
+
+## HTTP Error
