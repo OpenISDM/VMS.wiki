@@ -1,3 +1,4 @@
+## Introduction
 **This is a DRAFT**
 
 ## API versioning
@@ -13,8 +14,45 @@
 |--------|------|-----------|
 | `/register` | POST | Create a new volunteer account |
 
-##### Results
-To be continued.
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### Parameters
+
+```
+{
+    "username" : "jimlin",
+    "password" : "MYPASSW0RD",
+    "first_name" : "Lin",
+    "last_name" : "Jim",
+    "birth_year" : 2015,
+    "gender" : "male",
+    "city" : "Taipei City",
+    "address" : "128 Academia Road, Section 2, Nankang Dist.",
+    "phone_number" : "0912345678",
+    "email" : "jimlin@citi.sinica.edu.tw",
+    "emergency_contact" : "Jeremy Lin",
+    "emergency_phone" : "0919119119"
+}
+```
+
+##### Response example
+
+```
+HTTP/1.1 201 Created
+Content-Type: application/json;charset=UTF-8
+Location: https://vms.app/api/v1.0/users/me
+
+{
+    "href": "https://vms.app/api/v1.0/users/me",
+    "username": "jimlin",
+    "access_token": "56f4da226eb22caa0633023bfdd402658e5c6501c972e83bfb2866f2112b103f"
+}
+```
 
 #### Login and logout
 
