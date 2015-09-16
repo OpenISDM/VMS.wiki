@@ -247,6 +247,8 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
+**PS. participated projects and processes URL endpoints**
+
 ###### Failure
 
 If the volunteer doesn't have right to access, it will return the following response:
