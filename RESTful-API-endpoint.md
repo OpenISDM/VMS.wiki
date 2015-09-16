@@ -23,7 +23,7 @@ The `POST` and `PUT` requests body must be JSON format and the `Content-Type` he
 * `Content-Type: application/json`
 * `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
 
-###### Request
+###### POST Data
 
 ```
 {
@@ -54,7 +54,7 @@ Location: https://vms.app/api/v1.0/users/me
 {
     "href": "https://vms.app/api/v1.0/users/me",
     "username": "jimlin",
-    "login_access_token": "56f4da226eb22caa0633023bfdd402658e5c6501c972e83bfb2866f2112b103f"
+    "auth_access_token": "56f4da226eb22caa0633023bfdd402658e5c6501c972e83bfb2866f2112b103f"
 }
 ```
 
@@ -89,7 +89,7 @@ Content-Type: application/json;charset=UTF-8
 * `Content-Type: application/json`
 * `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
 
-###### Request
+###### POST Data
 
 ```
 {
@@ -109,13 +109,13 @@ Location: https://vms.app/api/v1.0/users/me
 
 {
     "href": "https://vms.app/api/v1.0/users/me"
-    "login_access_token": "56f4da226eb22caa0633023bfdd402658e5c6501c972e83bfb2866f2112b103f"
+    "auth_access_token": "56f4da226eb22caa0633023bfdd402658e5c6501c972e83bfb2866f2112b103f"
 }
 ```
 
 ###### Failure
 
-If the volunteer's credential is wrong, it will show the following response:
+If the volunteer's credential is wrong, it will return the following response:
 
 ```
 HTTP/1.1 401 Unauthorized
@@ -151,7 +151,47 @@ Content-Type: application/json;charset=UTF-8
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
-| `/auth/[AUTH_TOKEN]` | DELETE | Volunteer logs out the system |
+| `/auth` | DELETE | Volunteer logs out the system |
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Successfully logged out"
+}
+```
+
+###### Failure
+
+If the volunteer's `auth_access_token` doesn't exist, it will return the following response:
+
+```
+HTTP/1.1 404 Not Found
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Failed to logout",
+    "errors": [
+        {
+            "code": "no_existing_auth_access_token"
+        }
+    ]
+}
+```
+
 
 #### 4. Authentication
 
@@ -159,8 +199,71 @@ Content-Type: application/json;charset=UTF-8
 |--------|------|-----------|
 | `/users/me` | GET | Authenticate volunteer and get volunteer information |
 
-##### Response example
+##### Request format
 
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "username": "jimlin",
+    "first_name": "Lin",
+    "last_name": "Jim",
+    "birth_year": 2015,
+    "gender": "male",
+    "city": "Taipei City",
+    "address": "128 Academia Road, Section 2, Nankang Dist.",
+    "phone_number" : "0912345678",
+    "email": "jimlin@citi.sinica.edu.tw",
+    "emergency_contact": "Jeremy Lin",
+    "emergency_phone": "0919119119",
+    "introduction": "I’m a genius. I Work on Data science/analytics and have excellent skills with Matlab and Ruby programming. My hobbies is sporting.",
+    "experience":[
+        {
+            "company": "Academia Sinica",
+            "job_title": "Research assistant",
+            "start_year": 2014,
+            "end_year": null,
+        }
+    ],
+    "education": [
+        {
+            "school": "NCKU",
+            "degree": "master",
+            "start_year": 2012,
+            "end_year": 2014  
+        }
+    ]
+}
+```
+
+###### Failure
+
+If the volunteer doesn't have right to access, it will return the following response:
+
+```
+HTTP/1.1 404 Forbidden
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Forbidden to access",
+    "errors": [
+        {
+            "code": "cannot_access"
+        }
+    ]
+}
+```
 
 #### 5. Verify email address
 
