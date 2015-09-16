@@ -153,7 +153,7 @@ Content-Type: application/json;charset=UTF-8
 |--------|------|-----------|
 | `/auth/[AUTH_TOKEN]` | DELETE | Volunteer logs out the system |
 
-### Authentication
+#### 4. Authentication
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -162,7 +162,7 @@ Content-Type: application/json;charset=UTF-8
 ##### Response example
 
 
-### 4. Verify email address
+#### 5. Verify email address
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
