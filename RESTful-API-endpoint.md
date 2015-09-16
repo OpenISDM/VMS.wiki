@@ -1,5 +1,7 @@
 ## Introduction
-**This is a DRAFT**
+**This is a DRAFT.**
+
+The `POST` and `PUT` requests body must be JSON format and the `Content-Type` header also set to `application/json`. In addition, for authenticating request, the `X-VMS-API-Key` set to your application key.
 
 ## API versioning
 
