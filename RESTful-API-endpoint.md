@@ -409,7 +409,7 @@ Content-Type: application/json;charset=UTF-8
 
 ###### POST Data
 
-The `/request_password_reset` API accpets two kinds of fields
+The `/request_password_reset` API accepts two kinds of fields
 
 email:
 
@@ -459,7 +459,7 @@ Content-Type: application/json;charset=UTF-8
 If the email is unvalidated, it will return the following response: 
 
 ```
-HTTP/1.1 422 Unprocessable Entity
+HTTP/1.1 400 Bad Request
 Content-Type: application/json;charset=UTF-8
 
 {
@@ -468,7 +468,7 @@ Content-Type: application/json;charset=UTF-8
         {
             "resource": "Request password reset",
             "field": ["username"],
-            "code": "missing_field"
+            "code": "unvalidated_username"
         }
     ]
 }
