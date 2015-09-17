@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Introduction](#introduction)
+- [API versioning](#api-versioning)
+- [Endpoint on v1.0](#endpoint-on-v10)
+  - [HTTP Response Description](#http-response-description)
+  - [Volunteers account](#volunteers-account)
+    - [1. Register a new account](#1-register-a-new-account)
+    - [2. Login](#2-login)
+    - [3. Logout](#3-logout)
+    - [4. Authentication](#4-authentication)
+    - [5. Resend email address verification](#5-resend-email-address-verification)
+    - [6. Verify email address](#6-verify-email-address)
+    - [7. Request for a password reset](#7-request-for-a-password-reset)
+    - [8. Reset passowrd](#8-reset-passowrd)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Introduction
 **This is a DRAFT.**
 
