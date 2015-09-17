@@ -473,3 +473,89 @@ Content-Type: application/json;charset=UTF-8
     ]
 }
 ```
+
+#### 8. Reset passowrd
+
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/reset_password/[EMAIL_ADDRESS]/[REST_PASSWORK_TOKEN]` | POST | Use reset password token to valdiate the reuqest |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### POST Data
+
+```
+{
+   "password": "password"
+}
+```
+
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 204 No Content
+```
+
+###### Failure
+
+If the field is misssing, it will return the following response: 
+
+```
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Password reset",
+            "field": ["password"],
+            "code": "missing_field"
+        }
+    ]
+}
+```
+
+If the volunteer's password is unsecure, it will return the following response: 
+
+```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Password reset",
+            "field": ["password"],
+            "code": "unsecure_password"
+        }
+    ]
+}
+```
+
+If the volunteer's email or reset passowrd are unvalidated, it will return the following response:
+
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Not validated token",
+    "errors": [
+        {
+            "code": "cannot_access"
+        }
+    ]
+}
+```
