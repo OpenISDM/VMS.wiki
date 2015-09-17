@@ -392,4 +392,84 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
-#### 7. Forgot password
+#### 7. Request for a password reset
+
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/request_password_reset` | POST | Volunteer forgot his/her password. It sends a password reset email to the volunteer |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### POST Data
+
+The `/request_password_reset` API accpets two kinds of fields
+
+email:
+
+```
+{
+   "email": "jimlin@citi.sinica.edu.tw"
+}
+```
+
+username:
+
+```
+{
+   "username": "jimlin@citi.sinica.edu.tw"
+}
+```
+
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 204 No Content
+```
+
+###### Failure
+
+If the field is misssing, it will return the following response: 
+
+```
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Request password reset",
+            "field": ["username"],
+            "code": "missing_field"
+        }
+    ]
+}
+```
+
+If the email is unvalidated, it will return the following response: 
+
+```
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Request password reset",
+            "field": ["username"],
+            "code": "missing_field"
+        }
+    ]
+}
+```
