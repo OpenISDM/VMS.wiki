@@ -145,7 +145,7 @@ Content-Type: application/json;charset=UTF-8
     "message": "Validation failed",
     "errors": [
         {
-            "resource": "Register",
+            "resource": "Login",
             "field": ["username", "password"],
             "code": "missing_field"
         }
