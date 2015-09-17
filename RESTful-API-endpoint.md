@@ -8,6 +8,10 @@ The `POST` and `PUT` requests body must be JSON format and the `Content-Type` he
 * Prefix URI: `/api/v1.0/`
 
 ## Endpoint on v1.0
+
+### HTTP Response Description
+The HTTP status code `2XX` represents the request was executed successfully. Otherwise, the HTTP status code `4XX` represents the request unable to execute.
+
 ### Volunteers account
 
 #### 1. Register a new account
@@ -166,12 +170,7 @@ Content-Type: application/json;charset=UTF-8
 ###### Success
 
 ```
-HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
-
-{
-    "message": "Successfully logged out"
-}
+HTTP/1.1 204 No Content
 ```
 
 ###### Failure
@@ -243,18 +242,24 @@ Content-Type: application/json;charset=UTF-8
             "start_year": 2012,
             "end_year": 2014  
         }
-    ]
+    ],
+    "projects": {
+        "href": "https://vms.app/api/v1.0/users/me/projects"
+    },
+    "processes": {
+        "participating_number": 3,
+        "participated_number": 8,
+        "href": "https://vms.app/api/v1.0/users/me/proccesses"
+    }
 }
 ```
-
-**PS. participated projects and processes URL endpoints**
 
 ###### Failure
 
 If the volunteer doesn't have right to access, it will return the following response:
 
 ```
-HTTP/1.1 404 Forbidden
+HTTP/1.1 403 Forbidden
 Content-Type: application/json;charset=UTF-8
 
 {
@@ -267,15 +272,122 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
-#### 5. Verify email address
+#### 5. Resend email address verification
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
-| `/email_verification/[EMAIL_ADDRESS]` | POST | Resend a verification email |
-| `/email_verification/[EMAIL_ADDRESS]/[VERIFICATION_TOKEN]` | GET | Verify volunteer's email |
-
-##### Results
-To be continued.
+| `/email_verification/[EMAIL_ADDRESS]` | POST | Resend a verification email. A new verification email will send to volunteer's mailbox. |
 
 
-## HTTP Error
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### POST Data
+
+None
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Resend verification email successfully"
+}
+```
+
+###### Failure
+
+If the volunteer doesn't have right to access, it will return the following response:
+
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Forbidden to access",
+    "errors": [
+        {
+            "code": "cannot_access"
+        }
+    ]
+}
+```
+
+#### 6. Verify email address
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/email_verification/[EMAIL_ADDRESS]/[VERIFICATION_TOKEN]` | PUT | Verify volunteer's email. The volunteer must be authenticated successfully. |
+
+* `EMAIL_ADDRESS`: Volunteer's email address
+* `VERIFICATION_TOKEN`: A unique token for identifying
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### PUT Data
+
+None
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 200 Ok
+
+{
+    "message": "Successful email verification"
+}
+```
+
+###### Failure
+
+If the volunteer doesn't have right to access, it will return the following response:
+
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Forbidden to access",
+    "errors": [
+        {
+            "code": "cannot_access"
+        }
+    ]
+}
+```
+
+If the verification token is unvalidated or expired, it will return the following response:
+
+```
+HTTP/1.1 404 Not Found
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Unvalidated or expired verification token",
+    "errors" [
+        {
+           "code": "unvalidated_expired_verification_token"
+        }
+    ]
+}
+```
+
+#### 7. Forgot password
