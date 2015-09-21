@@ -10,11 +10,12 @@
     - [1. Register a new account](#1-register-a-new-account)
     - [2. Login](#2-login)
     - [3. Logout](#3-logout)
-    - [4. Authentication](#4-authentication)
+    - [4. Authentication & retrieve volunteer's own account](#4-authentication-&-retrieve-volunteers-own-account)
     - [5. Resend email address verification](#5-resend-email-address-verification)
     - [6. Verify email address](#6-verify-email-address)
     - [7. Request for a password reset](#7-request-for-a-password-reset)
     - [8. Reset passowrd](#8-reset-passowrd)
+    - [9. Update volunteer's own profile](#9-update-volunteers-own-profile)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
