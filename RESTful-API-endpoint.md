@@ -16,6 +16,7 @@
     - [7. Request for a password reset](#7-request-for-a-password-reset)
     - [8. Reset passowrd](#8-reset-passowrd)
     - [9. Update volunteer's own profile](#9-update-volunteers-own-profile)
+    - [10. Upload a new avatar image](#10-upload-a-new-avatar-image)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -263,7 +264,8 @@ Content-Type: application/json;charset=UTF-8
         "participating_number": 3,
         "participated_number": 8,
         "href": "https://vms.app/api/v1.0/users/me/proccesses"
-    }
+    },
+    "avatar_url": "https://vms.app/upload/image/avatar/jimlin_366b4c757bff8643b9f97441a974d94d42f5877b.jpeg"
 }
 ```
 
@@ -634,7 +636,8 @@ Content-Type: application/json;charset=UTF-8
         "participating_number": 3,
         "participated_number": 8,
         "href": "https://vms.app/api/v1.0/users/me/proccesses"
-    }
+    },
+    "avatar_url": "https://vms.app/upload/image/avatar/jimlin_366b4c757bff8643b9f97441a974d94d42f5877b.jpeg"
 }
 
 ```
@@ -652,6 +655,122 @@ Content-Type: application/json;charset=UTF-8
     "errors": [
         {
             "code": "cannot_access"
+        }
+    ]
+}
+```
+
+#### 10. Upload a new avatar image
+
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/users/me/avatar` | POST | Upload volunteer's own avatar image |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: image/[jpeg | png]`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### POST Data
+
+This endpoint may support base64 encoded image data.
+
+```
+{
+   "avatar": "/Users/jimlin/images/my_avatar.jpeg",
+   "skip_profile": false
+}
+```
+
+The `skip_profile` is optional. if the value is true, it will skip to return volunteer's profile object.
+
+
+##### Response
+
+###### Success
+
+The `skip_profile` value is `false`. It will return the following response:
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "username": "jimlin",
+    "first_name": "Lin",
+    "last_name": "Jim",
+    "birth_year": 2015,
+    "gender": "male",
+    "city": "Taipei City",
+    "address": "128 Academia Road, Section 2, Nankang Dist.",
+    "phone_number" : "0988123456",
+    "email": "jimlin@citi.sinica.edu.tw",
+    "emergency_contact": "Johnson Su",
+    "emergency_phone": "0978123456",
+    "introduction": "I’m a genius. I Work on Data science/analytics and have excellent skills with Matlab and Ruby programming. My hobbies is sporting.",
+    "experience": {
+        "href": "https://vms.app/api/v1.0/users/me/exeperience" 
+    },
+    "education": [
+        "href": "https://vms.app/api/v1.0/users/me/education"
+    ],
+    "projects": {
+        "href": "https://vms.app/api/v1.0/users/me/projects"
+    },
+    "processes": {
+        "participating_number": 3,
+        "participated_number": 8,
+        "href": "https://vms.app/api/v1.0/users/me/proccesses"
+    },
+    "avatar_url": "https://vms.app/upload/image/avatar/jimlin_366b4c757bff8643b9f97441a974d94d42f5877b.jpeg"
+}
+```
+
+The `skip_profile` value is `true` or not be set (default value is `true`). It will return the following response:
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "avatar_url": "https://vms.app/upload/image/avatar/jimlin_366b4c757bff8643b9f97441a974d94d42f5877b.jpeg"
+}
+```
+
+###### Failure
+
+If the volunteer doesn't have right to access, it will return the following response:
+
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Forbidden to access",
+    "errors": [
+        {
+            "code": "cannot_access"
+        }
+    ]
+}
+```
+
+If the image is uncorrect, it will return the following response: 
+
+```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Something wrong",
+    "errors": [
+        {
+            "code": "unable_to_upload_avatar"
         }
     ]
 }
