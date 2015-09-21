@@ -214,7 +214,7 @@ Content-Type: application/json;charset=UTF-8
 ```
 
 
-#### 4. Authentication
+#### 4. Authentication & retrieve volunteer's own account
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -249,21 +249,11 @@ Content-Type: application/json;charset=UTF-8
     "emergency_contact": "Jeremy Lin",
     "emergency_phone": "0919119119",
     "introduction": "I’m a genius. I Work on Data science/analytics and have excellent skills with Matlab and Ruby programming. My hobbies is sporting.",
-    "experience":[
-        {
-            "company": "Academia Sinica",
-            "job_title": "Research assistant",
-            "start_year": 2014,
-            "end_year": null,
-        }
-    ],
+    "experience": {
+        "href": "https://vms.app/api/v1.0/users/me/exeperience" 
+    },
     "education": [
-        {
-            "school": "NCKU",
-            "degree": "master",
-            "start_year": 2012,
-            "end_year": 2014  
-        }
+        "href": "https://vms.app/api/v1.0/users/me/education"
     ],
     "projects": {
         "href": "https://vms.app/api/v1.0/users/me/projects"
@@ -572,6 +562,92 @@ Content-Type: application/json;charset=UTF-8
 
 {
     "message": "Not validated token",
+    "errors": [
+        {
+            "code": "cannot_access"
+        }
+    ]
+}
+```
+
+#### 9. Update volunteer's own profile
+
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/users/me` | PUT | Update volunteer's own profile |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### PUT Data
+
+The data is optional.
+
+```
+{
+   "phone_number": "0988123456",
+   "emergency_contact": "Johnson Su",
+   "emergency_phone": "0978123456"
+}
+```
+
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "username": "jimlin",
+    "first_name": "Lin",
+    "last_name": "Jim",
+    "birth_year": 2015,
+    "gender": "male",
+    "city": "Taipei City",
+    "address": "128 Academia Road, Section 2, Nankang Dist.",
+    "phone_number" : "0988123456",
+    "email": "jimlin@citi.sinica.edu.tw",
+    "emergency_contact": "Johnson Su",
+    "emergency_phone": "0978123456",
+    "introduction": "I’m a genius. I Work on Data science/analytics and have excellent skills with Matlab and Ruby programming. My hobbies is sporting.",
+    "experience": {
+        "href": "https://vms.app/api/v1.0/users/me/exeperience" 
+    },
+    "education": [
+        "href": "https://vms.app/api/v1.0/users/me/education"
+    ],
+    "projects": {
+        "href": "https://vms.app/api/v1.0/users/me/projects"
+    },
+    "processes": {
+        "participating_number": 3,
+        "participated_number": 8,
+        "href": "https://vms.app/api/v1.0/users/me/proccesses"
+    }
+}
+
+```
+
+###### Failure
+
+If the volunteer doesn't have right to access, it will return the following response:
+
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Forbidden to access",
     "errors": [
         {
             "code": "cannot_access"
