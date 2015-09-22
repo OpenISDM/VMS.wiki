@@ -26,9 +26,8 @@
     - [17. Delete an education](#17-delete-an-education)
     - [18. Get skill keyword](#18-get-skill-keyword)
     - [19. Get equipment keyword](#19-get-equipment-keyword)
-    - [20. Update volunteer's skills](#20-update-volunteers-skills)
-    - [21. Update volunteer's skill (NOT CONFIRMED!)](#21-update-volunteers-skill-not-confirmed)
-    - [22. Update volunteer's equipment (NOT FINISHED!)](#22-update-volunteers-equipment-not-finished)
+    - [20. Update volunteer's skill (NOT CONFIRMED!)](#20-update-volunteers-skill-not-confirmed)
+    - [21. Update volunteer's equipment (NOT FINISHED!)](#21-update-volunteers-equipment-not-finished)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -1544,64 +1543,7 @@ The result value is an empty array.
 To be continuce.
 
 
-#### 20. Update volunteer's skills
-
-| Endpoint | Action | Description |
-|--------|------|-----------|
-| `/users/me/skills` | POST | Update volunteer's skills |
-
-
-##### Request format
-
-###### Header
-
-* `Content-Type: application/json`
-* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
-* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
-
-
-##### Response
-
-###### Success
-
-```
-HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
-
-{
-    "result": [
-        {
-            "name": "Disaster Survellience",
-            "head_line": "<strong>Dis</strong>aster Survellience"
-        },
-        {
-            "name": "Disaster Recovery",
-            "head_line": "<strong>Dis</strong>aster Recovery"
-        },
-    ]
-}
-```
-
-If the keyword is not found, it will return the following response:
-
-```
-HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
-
-{
-    "result": [
-    ]
-}
-```
-
-The result value is an empty array.
-
-###### Failure
-
-To be continuce.
-
-
-#### 21. Update volunteer's skill (NOT CONFIRMED!)
+#### 20. Update volunteer's skill (NOT CONFIRMED!)
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -1679,7 +1621,7 @@ Content-Type: application/json;charset=UTF-8
 ```
 
 
-#### 22. Update volunteer's equipment (NOT FINISHED!)
+#### 21. Update volunteer's equipment (NOT FINISHED!)
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
