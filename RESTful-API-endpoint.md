@@ -24,6 +24,8 @@
     - [15. Add a new education](#15-add-a-new-education)
     - [16. Update an education](#16-update-an-education)
     - [17. Delete an education](#17-delete-an-education)
+    - [18. Get skill keyword](#18-get-skill-keyword)
+    - [19. Get equipment keyword](#19-get-equipment-keyword)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
