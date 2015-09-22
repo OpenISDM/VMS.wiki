@@ -62,7 +62,11 @@ The HTTP status code `2XX` represents the request was executed successfully. Oth
     "last_name" : "Jim",
     "birth_year" : 2015,
     "gender" : "male",
-    "city" : "Taipei City",
+    "city" : {
+    	"id": 1,
+    	"name_zh_tw": "臺北市",
+    	"name_en": "Taipei City"
+    },
     "address" : "128 Academia Road, Section 2, Nankang Dist.",
     "phone_number" : "0912345678",
     "email" : "jimlin@citi.sinica.edu.tw",
@@ -283,7 +287,11 @@ Content-Type: application/json;charset=UTF-8
     "last_name": "Jim",
     "birth_year": 2015,
     "gender": "male",
-    "city": "Taipei City",
+    "city" : {
+    	"id": 1,
+    	"name_zh_tw": "臺北市",
+    	"name_en": "Taipei City"
+    },
     "address": "128 Academia Road, Section 2, Nankang Dist.",
     "phone_number" : "0912345678",
     "email": "jimlin@citi.sinica.edu.tw",
@@ -657,7 +665,11 @@ Content-Type: application/json;charset=UTF-8
     "last_name": "Jim",
     "birth_year": 2015,
     "gender": "male",
-    "city": "Taipei City",
+    "city" : {
+    	"id": 1,
+    	"name_zh_tw": "臺北市",
+    	"name_en": "Taipei City"
+    },
     "address": "128 Academia Road, Section 2, Nankang Dist.",
     "phone_number" : "0988123456",
     "email": "jimlin@citi.sinica.edu.tw",
@@ -748,7 +760,11 @@ Content-Type: application/json;charset=UTF-8
     "last_name": "Jim",
     "birth_year": 2015,
     "gender": "male",
-    "city": "Taipei City",
+    "city" : {
+    	"id": 1,
+    	"name_zh_tw": "臺北市",
+    	"name_en": "Taipei City"
+    },
     "address": "128 Academia Road, Section 2, Nankang Dist.",
     "phone_number" : "0988123456",
     "email": "jimlin@citi.sinica.edu.tw",
