@@ -18,6 +18,9 @@
     - [9. Update volunteer's own profile](#9-update-volunteers-own-profile)
     - [10. Upload a new avatar image](#10-upload-a-new-avatar-image)
     - [11. Get country cities](#11-get-country-cities)
+    - [12. Add a new experience](#12-add-a-new-experience)
+    - [13. Update an experience](#13-update-an-experience)
+    - [14. Delete an experience](#14-delete-an-experience)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -840,7 +843,6 @@ Content-Type: application/json;charset=UTF-8
 
 #### 11. Get country cities
 
-
 | Endpoint | Action | Description |
 |--------|------|-----------|
 | `/country/[COUNTRY_NAME]/[STATE_NAME]/cities` | GET | Get cities list in the country |
@@ -972,6 +974,233 @@ Content-Type: application/json;charset=UTF-8
     "errors": [
         {
             "code": "unable_to_find_cities"
+        }
+    ]
+}
+```
+
+#### 12. Add a new experience
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/users/me/experience` | POST | Volunteer adds a new expereience  |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### POST Data
+
+```
+{
+    {
+        "name": "Academia Sinica",
+        "job_title": "Research Assistant",
+        "start_year": 2014,
+        "end_year": null
+    }
+}
+```
+
+##### Response
+
+###### Success
+
+It will return the following response, it includes the experience id:
+
+```
+HTTP/1.1 201 Created
+Content-Type: application/json;charset=UTF-8
+
+{
+    "experience_id": "jimlin_1"
+}
+```
+
+###### Failure
+
+If the attribute is missing, it will return the following response:
+
+```
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Experience",
+            "field": ["job_title"],
+            "code": "missing_field"
+        }
+    ]
+}
+```
+
+#### 13. Update an experience
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/users/me/experience/[EXPERIENCE_ID]` | PUT | Volunteer updates his/her own existing expereience  |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### POST Data
+
+```
+{
+    {
+        "name": "Academia Sinica",
+        "job_title": "Research Assistant",
+        "start_year": 2014,
+        "end_year": null
+    }
+}
+```
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 204 No Content
+```
+
+###### Failure
+
+If the attribute is missing, it will return the following response:
+
+```
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Experience",
+            "field": ["job_title"],
+            "code": "missing_field"
+        }
+    ]
+}
+```
+
+If the experience id doesn't exist, it will return the following response:
+
+```
+HTTP/1.1 404 Not Found
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Unable to find cities",
+    "errors": [
+        {
+            "code": "unable_to_find_cities"
+        }
+    ]
+}
+```
+
+If the volunteer doesn't have right to access the resource, it will return the following response:
+
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Not validated token",
+    "errors": [
+        {
+            "code": "cannot_access"
+        }
+    ]
+}
+```
+
+
+#### 14. Delete an experience
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/users/me/experience/[EXPERIENCE_ID]` | DELETE | Volunteer deletes his/her own existing expereience  |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 204 No Content
+```
+
+###### Failure
+
+If the attribute is missing, it will return the following response:
+
+```
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Experience",
+            "field": ["job_title"],
+            "code": "missing_field"
+        }
+    ]
+}
+```
+
+If the experience id doesn't exist, it will return the following response:
+
+```
+HTTP/1.1 404 Not Found
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Unable to find cities",
+    "errors": [
+        {
+            "code": "unable_to_find_cities"
+        }
+    ]
+}
+```
+
+If the volunteer doesn't have right to access the resource, it will return the following response:
+
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Not validated token",
+    "errors": [
+        {
+            "code": "cannot_access"
         }
     ]
 }
