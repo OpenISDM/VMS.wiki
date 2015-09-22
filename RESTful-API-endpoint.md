@@ -26,6 +26,9 @@
     - [17. Delete an education](#17-delete-an-education)
     - [18. Get skill keyword](#18-get-skill-keyword)
     - [19. Get equipment keyword](#19-get-equipment-keyword)
+    - [20. Update volunteer's skills](#20-update-volunteers-skills)
+    - [21. Update volunteer's skill (NOT CONFIRMED!)](#21-update-volunteers-skill-not-confirmed)
+    - [22. Update volunteer's equipment (NOT FINISHED!)](#22-update-volunteers-equipment-not-finished)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
