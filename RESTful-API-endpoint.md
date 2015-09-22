@@ -17,6 +17,7 @@
     - [8. Reset passowrd](#8-reset-passowrd)
     - [9. Update volunteer's own profile](#9-update-volunteers-own-profile)
     - [10. Upload a new avatar image](#10-upload-a-new-avatar-image)
+    - [11. Get country cities](#11-get-country-cities)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
