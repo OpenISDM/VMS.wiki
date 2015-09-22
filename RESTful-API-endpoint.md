@@ -21,6 +21,9 @@
     - [12. Add a new experience](#12-add-a-new-experience)
     - [13. Update an experience](#13-update-an-experience)
     - [14. Delete an experience](#14-delete-an-experience)
+    - [15. Add a new education](#15-add-a-new-education)
+    - [16. Update an education](#16-update-an-education)
+    - [17. Delete an education](#17-delete-an-education)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -998,12 +1001,10 @@ Content-Type: application/json;charset=UTF-8
 
 ```
 {
-    {
-        "name": "Academia Sinica",
-        "job_title": "Research Assistant",
-        "start_year": 2014,
-        "end_year": null
-    }
+    "name": "Academia Sinica",
+    "job_title": "Research Assistant",
+    "start_year": 2014,
+    "end_year": null
 }
 ```
 
@@ -1061,12 +1062,10 @@ Content-Type: application/json;charset=UTF-8
 
 ```
 {
-    {
-        "name": "Academia Sinica",
-        "job_title": "Research Assistant",
-        "start_year": 2014,
-        "end_year": null
-    }
+    "name": "Academia Sinica",
+    "job_title": "Research Assistant",
+    "start_year": 2014,
+    "end_year": null
 }
 ```
 
@@ -1105,10 +1104,10 @@ HTTP/1.1 404 Not Found
 Content-Type: application/json;charset=UTF-8
 
 {
-    "message": "Unable to find cities",
+    "message": "Unable to find experience",
     "errors": [
         {
-            "code": "unable_to_find_cities"
+            "code": "unable_to_find_experience"
         }
     ]
 }
@@ -1181,10 +1180,10 @@ HTTP/1.1 404 Not Found
 Content-Type: application/json;charset=UTF-8
 
 {
-    "message": "Unable to find cities",
+    "message": "Unable to find the experience",
     "errors": [
         {
-            "code": "unable_to_find_cities"
+            "code": "unable_to_find_experience"
         }
     ]
 }
@@ -1198,6 +1197,213 @@ Content-Type: application/json;charset=UTF-8
 
 {
     "message": "Not validated token",
+    "errors": [
+        {
+            "code": "cannot_access"
+        }
+    ]
+}
+```
+
+#### 15. Add a new education
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/users/me/education` | POST | Volunteer adds a new education  |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### POST Data
+
+```
+{
+    "school": "NCKU",
+    "degree": 5,
+    "field_of_study": "Computer Science",
+    "start_year": 2012,
+    "end_year": 2014
+}
+```
+
+##### Response
+
+###### Success
+
+It will return the following response, it includes the experience id:
+
+```
+HTTP/1.1 201 Created
+Content-Type: application/json;charset=UTF-8
+
+{
+    "education_id": "jimlin_1"
+}
+```
+
+###### Failure
+
+If the attribute is missing, it will return the following response:
+
+```
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Education",
+            "field": ["degree"],
+            "code": "missing_field"
+        }
+    ]
+}
+```
+
+#### 16. Update an education
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/users/me/education/[EDUCATION_ID]` | PUT | Volunteer updates his/her own existing education record |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### POST Data
+
+```
+{
+    "school": "National Cheng Kung University",
+    "degree": 5,
+    "field_of_study": "Computer Science",
+    "start_year": 2012,
+    "end_year": 2014
+}
+```
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 204 No Content
+```
+
+###### Failure
+
+If the attribute is missing, it will return the following response:
+
+```
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Education",
+            "field": ["degree"],
+            "code": "missing_field"
+        }
+    ]
+}
+```
+
+If the experience id doesn't exist, it will return the following response:
+
+```
+HTTP/1.1 404 Not Found
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Unable to find education",
+    "errors": [
+        {
+            "code": "unable_to_find_education"
+        }
+    ]
+}
+```
+
+If the volunteer doesn't have right to access the resource, it will return the following response:
+
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Not have right to access",
+    "errors": [
+        {
+            "code": "cannot_access"
+        }
+    ]
+}
+```
+
+
+#### 17. Delete an education
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/users/me/experience/[EDUCATION_ID]` | DELETE | Volunteer deletes his/her own existing education  |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 204 No Content
+```
+
+###### Failure
+
+If the experience id doesn't exist, it will return the following response:
+
+```
+HTTP/1.1 404 Not Found
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Unable to find education",
+    "errors": [
+        {
+            "code": "unable_to_find_education"
+        }
+    ]
+}
+```
+
+If the volunteer doesn't have right to access the resource, it will return the following response:
+
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Not have right to access",
     "errors": [
         {
             "code": "cannot_access"
