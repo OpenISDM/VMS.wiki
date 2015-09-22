@@ -88,6 +88,8 @@ Location: https://vms.app/api/v1.0/users/me
 
 ###### Failure example
 
+If the attribute is missing, it will return the following response:
+
 ```
 HTTP/1.1 422 Unprocessable Entity
 Content-Type: application/json;charset=UTF-8
@@ -99,6 +101,42 @@ Content-Type: application/json;charset=UTF-8
             "resource": "Register",
             "field": ["username", "password"],
             "code": "missing_field"
+        }
+    ]
+}
+```
+
+If the username or email address was used, it will return the following response:
+
+```
+HTTP/1.1 409 Conflict
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Register",
+            "field": ["username", "password"],
+            "code": "used_field"
+        }
+    ]
+}
+```
+
+If the password strength is not enough, it will return the following response:
+
+```
+HTTP/1.1 409 Conflict
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Register",
+            "field": ["passsword"],
+            "code": "not_enough_password_strength"
         }
     ]
 }
@@ -266,7 +304,9 @@ Content-Type: application/json;charset=UTF-8
         "href": "https://vms.app/api/v1.0/users/me/proccesses"
     },
     "avatar_url": "https://vms.app/upload/image/avatar/jimlin_366b4c757bff8643b9f97441a974d94d42f5877b.jpeg"
-}
+},
+    "updated_at": "2015-09-22 11:38:04",
+    "created_at": "2015-09-20 22:30:47"
 ```
 
 ###### Failure
@@ -638,8 +678,9 @@ Content-Type: application/json;charset=UTF-8
         "href": "https://vms.app/api/v1.0/users/me/proccesses"
     },
     "avatar_url": "https://vms.app/upload/image/avatar/jimlin_366b4c757bff8643b9f97441a974d94d42f5877b.jpeg"
-}
-
+},
+    "updated_at": "2015-09-22 11:38:04",
+    "created_at": "2015-09-20 22:30:47"
 ```
 
 ###### Failure
@@ -728,7 +769,9 @@ Content-Type: application/json;charset=UTF-8
         "href": "https://vms.app/api/v1.0/users/me/proccesses"
     },
     "avatar_url": "https://vms.app/upload/image/avatar/jimlin_366b4c757bff8643b9f97441a974d94d42f5877b.jpeg"
-}
+},
+    "updated_at": "2015-09-22 11:38:04",
+    "created_at": "2015-09-20 22:30:47"
 ```
 
 The `skip_profile` value is `true` or not be set (default value is `true`). It will return the following response:
@@ -739,7 +782,9 @@ Content-Type: application/json;charset=UTF-8
 
 {
     "avatar_url": "https://vms.app/upload/image/avatar/jimlin_366b4c757bff8643b9f97441a974d94d42f5877b.jpeg"
-}
+},
+    "updated_at": "2015-09-22 11:38:04",
+    "created_at": "2015-09-20 22:30:47"
 ```
 
 ###### Failure
@@ -771,6 +816,145 @@ Content-Type: application/json;charset=UTF-8
     "errors": [
         {
             "code": "unable_to_upload_avatar"
+        }
+    ]
+}
+```
+
+#### 11. Get country cities
+
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/country/[COUNTRY_NAME]/[STATE_NAME]/cities` | GET | Get cities list in the country |
+| `/country/[COUNTRY_NAME]/[STATE_NAME]/cities?locale=zh-TW` | GET | Get cities list in the country in Traditional Chinese |
+
+
+**NOTICE: This endpoint and result format MAY be changed!**
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+##### Response
+
+###### Success
+
+For example:
+
+```
+GET /country/Taiwan/Taiwan/cities?locale=zh-TW
+```
+
+It will return the following response:
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "country_zh_tw": "臺灣",
+    "cities": [
+        {
+            "id": 1,
+            "name": "臺北市"
+        },
+        {
+            "id": 2,
+            "name": "新北市"
+        },
+        {
+            "id": 3,
+            "name": "桃園市"
+        },
+        {
+            "id": 4,
+            "name": "臺中市"
+        },
+        {
+            "id": 5,
+            "name": "臺南市"
+        },
+        {
+            "id": 6,
+            "name": "新竹市"
+        },
+        {
+            "id": 7,
+            "name": "嘉義市"
+        },
+        {
+            "id": 8,
+            "name": "新竹縣"
+        }, 
+        {
+            "id": 9,
+            "name": "苗栗縣"
+        },
+        {
+            "id": 10,
+            "name": "新北市"
+        },
+        {
+            "id": 11,
+            "name": "彰化縣"
+        },
+        {
+            "id": 12,
+            "name": "南投縣"
+        },
+        {
+            "id": 13,
+            "name": "雲林縣"
+        },
+        {
+            "id": 14,
+            "name": "嘉義縣"
+        },
+        {
+            "id": 15,
+            "name": "屏東縣"
+        },
+        {
+            "id": 16,
+            "name": "花蓮縣"
+        },
+                {
+            "id": 17,
+            "name": "臺東縣"
+        },
+        {
+            "id": 18,
+            "name": "澎湖縣"
+        },
+        {
+            "id": 19,
+            "name": "金門縣"
+        },
+        {
+            "id": 20,
+            "name": "連江縣"
+        }
+   ]
+}
+```
+
+###### Failure
+
+If the country or state name don't exist, it will return the following response:
+
+```
+HTTP/1.1 404 Not Found
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Unable to find cities",
+    "errors": [
+        {
+            "code": "unable_to_find_cities"
         }
     ]
 }
