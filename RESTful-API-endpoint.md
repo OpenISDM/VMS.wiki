@@ -1120,7 +1120,7 @@ HTTP/1.1 403 Forbidden
 Content-Type: application/json;charset=UTF-8
 
 {
-    "message": "Not validated token",
+    "message": "Not have right to access",
     "errors": [
         {
             "code": "cannot_access"
