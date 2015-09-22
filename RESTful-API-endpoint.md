@@ -1453,10 +1453,12 @@ Content-Type: application/json;charset=UTF-8
     "result": [
         {
             "name": "Disaster Survellience",
+            "id": 34,
             "head_line": "<strong>Dis</strong>aster Survellience"
         },
         {
             "name": "Disaster Recovery",
+            "id": 35,
             "head_line": "<strong>Dis</strong>aster Recovery"
         },
     ]
@@ -1495,6 +1497,200 @@ To be continuce.
 
 * `Content-Type: application/json`
 * `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "result": [
+        {
+            "name": "Car",
+            "id": 21,
+            "head_line": "<strong>Ca</strong>r"
+        },
+        {
+            "name": "Camera",
+            "id": 43,
+            "head_line": "<strong>Ca</strong>mera"
+        },
+    ]
+}
+```
+
+If the keyword is not found, it will return the following response:
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "result": [
+    ]
+}
+```
+
+The result value is an empty array.
+
+###### Failure
+
+To be continuce.
+
+
+#### 20. Update volunteer's skills
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/users/me/skills` | POST | Update volunteer's skills |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "result": [
+        {
+            "name": "Disaster Survellience",
+            "head_line": "<strong>Dis</strong>aster Survellience"
+        },
+        {
+            "name": "Disaster Recovery",
+            "head_line": "<strong>Dis</strong>aster Recovery"
+        },
+    ]
+}
+```
+
+If the keyword is not found, it will return the following response:
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "result": [
+    ]
+}
+```
+
+The result value is an empty array.
+
+###### Failure
+
+To be continuce.
+
+
+#### 21. Update volunteer's skill (NOT CONFIRMED!)
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/users/me/skills` | POST | Update volunteer's skill |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### POST Data
+
+```
+{
+    skills: [
+        "Swimming",
+        "Programming",
+        "Rope rescue"
+    ],
+    existing_skill_index: [
+        0,
+        1
+    ]
+}
+```
+
+The `Swimming` and `Programming` skills exist and `Rop rescue` skill doesn't exist. The `existing_skill_index` means the `skills` array index of existing skills.
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 204 No Content
+```
+
+###### Failure
+
+If there is a missing field, it will return the following request:
+
+```
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Skills",
+            "field": ["existing_skill_index"],
+            "code": "missing_field"
+        }
+    ]
+}
+```
+
+If something wrong happens, it will return the following request:
+
+```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Unable to execute",
+    "errors": [
+        {
+           "code": "the_exceed_index_value"
+        }
+    ]
+}
+```
+
+
+#### 22. Update volunteer's equipment (NOT FINISHED!)
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/users/me/equipment` | POST | Delete volunteer's equipment |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
 
 ##### Response
 
