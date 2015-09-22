@@ -1354,7 +1354,6 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
-
 #### 17. Delete an education
 
 | Endpoint | Action | Description |
@@ -1375,7 +1374,21 @@ Content-Type: application/json;charset=UTF-8
 ###### Success
 
 ```
-HTTP/1.1 204 No Content
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "result": [
+        {
+            "name": "Disaster Survellience",
+            "head_line": ""<strong>Dis</strong>aster Survellience""
+        },
+        {
+            "name": "Disaster Recovery",
+            "head_line": ""<strong>Dis</strong>aster Recovery""
+        },
+    ]
+}
 ```
 
 ###### Failure
@@ -1411,3 +1424,113 @@ Content-Type: application/json;charset=UTF-8
     ]
 }
 ```
+
+#### 18. Get skill keyword
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/skill_candidates/[KEYWORD]` | GET | Get skill keyword |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "result": [
+        {
+            "name": "Disaster Survellience",
+            "head_line": "<strong>Dis</strong>aster Survellience"
+        },
+        {
+            "name": "Disaster Recovery",
+            "head_line": "<strong>Dis</strong>aster Recovery"
+        },
+    ]
+}
+```
+
+If the keyword is not found, it will return the following response:
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "result": [
+    ]
+}
+```
+
+The result value is an empty array.
+
+###### Failure
+
+To be continuce.
+
+
+#### 19. Get equipment keyword
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/equipment_candidates/[KEYWORD]` | GET | Get equipment keyword |
+
+
+##### Request format
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "result": [
+        {
+            "name": "Car",
+            "head_line": "<strong>Ca</strong>r"
+        },
+        {
+            "name": "Camera",
+            "head_line": "<strong>Ca</strong>mera"
+        },
+    ]
+}
+```
+
+If the keyword is not found, it will return the following response:
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=UTF-8
+
+{
+    "result": [
+    ]
+}
+```
+
+The result value is an empty array.
+
+###### Failure
+
+To be continuce.
+
