@@ -730,7 +730,7 @@ Content-Type: application/json;charset=UTF-8
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
-| `/users/me/password` | PUT | Volunteer's change his/her own profile |
+| `/users/me/password` | PUT | Volunteer changes his/her own profile |
 
 ###### Header
 
