@@ -747,9 +747,6 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
-**Note: If volunteer wants to change his/her password, please invoke endpoint.**
-
-
 ##### Response
 
 ###### Success
