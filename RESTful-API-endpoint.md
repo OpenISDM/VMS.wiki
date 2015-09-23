@@ -660,7 +660,7 @@ The data is optional.
 }
 ```
 
-**Note: If volunteer wants to change his/her password, please invoke `/users/me/password` API endpoint.**
+*Note: If volunteer wants to change his/her password, please invoke /users/me/password API endpoint.*
 
 
 ##### Response
