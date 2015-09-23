@@ -16,18 +16,19 @@
     - [7. Request for a password reset](#7-request-for-a-password-reset)
     - [8. Reset passowrd](#8-reset-passowrd)
     - [9. Update volunteer's own profile](#9-update-volunteers-own-profile)
-    - [10. Upload a new avatar image](#10-upload-a-new-avatar-image)
-    - [11. Get country cities](#11-get-country-cities)
-    - [12. Add a new experience](#12-add-a-new-experience)
-    - [13. Update an experience](#13-update-an-experience)
-    - [14. Delete an experience](#14-delete-an-experience)
-    - [15. Add a new education](#15-add-a-new-education)
-    - [16. Update an education](#16-update-an-education)
-    - [17. Delete an education](#17-delete-an-education)
-    - [18. Get skill keyword](#18-get-skill-keyword)
-    - [19. Get equipment keyword](#19-get-equipment-keyword)
-    - [20. Update volunteer's skill (NOT CONFIRMED!)](#20-update-volunteers-skill-not-confirmed)
-    - [21. Update volunteer's equipment (NOT FINISHED!)](#21-update-volunteers-equipment-not-finished)
+    - [10. Volunteer changes his/her own password](#10-volunteer-changes-hisher-own-password)
+    - [11. Upload a new avatar image](#11-upload-a-new-avatar-image)
+    - [12. Get country cities](#12-get-country-cities)
+    - [13. Add a new experience](#13-add-a-new-experience)
+    - [14. Update an experience](#14-update-an-experience)
+    - [15. Delete an experience](#15-delete-an-experience)
+    - [16. Add a new education](#16-add-a-new-education)
+    - [17. Update an education](#17-update-an-education)
+    - [18. Delete an education](#18-delete-an-education)
+    - [19. Get skill keyword](#19-get-skill-keyword)
+    - [20. Get equipment keyword](#20-get-equipment-keyword)
+    - [21. Update volunteer's skill (NOT CONFIRMED!)](#21-update-volunteers-skill-not-confirmed)
+    - [22. Update volunteer's equipment (NOT CONFIRMED!)](#22-update-volunteers-equipment-not-confirmed)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -634,7 +635,6 @@ Content-Type: application/json;charset=UTF-8
 
 #### 9. Update volunteer's own profile
 
-
 | Endpoint | Action | Description |
 |--------|------|-----------|
 | `/users/me` | PUT | Update volunteer's own profile |
@@ -659,6 +659,8 @@ The data is optional.
    "emergency_phone": "0978123456"
 }
 ```
+
+**Note: If volunteer wants to change his/her password, please invoke `/users/me/password` API endpoint.**
 
 
 ##### Response
@@ -724,7 +726,58 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
-#### 10. Upload a new avatar image
+#### 10. Volunteer changes his/her own password
+
+| Endpoint | Action | Description |
+|--------|------|-----------|
+| `/users/me/password` | PUT | Volunteer's change his/her own profile |
+
+###### Header
+
+* `Content-Type: application/json`
+* `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+* `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
+
+###### PUT Data
+
+```
+{
+   "existing_passowrd": "MYPASSW0RD",
+   "new_password": "MY_NEW_PASSWoRD"
+}
+```
+
+**Note: If volunteer wants to change his/her password, please invoke endpoint.**
+
+
+##### Response
+
+###### Success
+
+```
+HTTP/1.1 204 No Content
+```
+
+###### Failure
+
+If the volunteer doesn't have right to access (ex. `existing_password` is not correct), it will return the following response:
+
+```
+HTTP/1.1 403 Forbidden
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Forbidden to access",
+    "errors": [
+        {
+            "code": "cannot_access"
+        }
+    ]
+}
+```
+
+
+#### 11. Upload a new avatar image
 
 
 | Endpoint | Action | Description |
@@ -848,7 +901,7 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
-#### 11. Get country cities
+#### 12. Get country cities
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -986,7 +1039,7 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
-#### 12. Add a new experience
+#### 13. Add a new experience
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -1047,7 +1100,7 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
-#### 13. Update an experience
+#### 14. Update an experience
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -1134,7 +1187,7 @@ Content-Type: application/json;charset=UTF-8
 ```
 
 
-#### 14. Delete an experience
+#### 15. Delete an experience
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -1209,7 +1262,7 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
-#### 15. Add a new education
+#### 16. Add a new education
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -1271,7 +1324,7 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
-#### 16. Update an education
+#### 17. Update an education
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -1358,7 +1411,7 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
-#### 17. Delete an education
+#### 18. Delete an education
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -1429,7 +1482,7 @@ Content-Type: application/json;charset=UTF-8
 }
 ```
 
-#### 18. Get skill keyword
+#### 19. Get skill keyword
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -1486,7 +1539,7 @@ The result value is an empty array.
 To be continuce.
 
 
-#### 19. Get equipment keyword
+#### 20. Get equipment keyword
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -1543,7 +1596,7 @@ The result value is an empty array.
 To be continuce.
 
 
-#### 20. Update volunteer's skill (NOT CONFIRMED!)
+#### 21. Update volunteer's skill (NOT CONFIRMED!)
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -1621,7 +1674,7 @@ Content-Type: application/json;charset=UTF-8
 ```
 
 
-#### 21. Update volunteer's equipment (NOT FINISHED!)
+#### 22. Update volunteer's equipment (NOT CONFIRMED!)
 
 | Endpoint | Action | Description |
 |--------|------|-----------|
@@ -1636,44 +1689,65 @@ Content-Type: application/json;charset=UTF-8
 * `X-VMS-API-Key: d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
 * `X-VMS-AUTH-ACCESS-TOKEN: jimlin:d6527aa8bcf55187490154283e4d2a1a268a94ead2322f883276a7c3cb52cd09`
 
+###### POST Data
+
+```
+{
+    "equipment": [
+        "Car",
+        "Scooter",
+        "Camera"
+    ],
+    "existing_equipment_index": [
+        0,
+        1,
+        2
+    ]
+}
+```
+
+The `Car`, `Scooter` and `Camera` equipment exist. The `existing_equipment_index` means the `equipment` array index of existing equipment.
 
 ##### Response
 
 ###### Success
 
 ```
-HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
-
-{
-    "result": [
-        {
-            "name": "Car",
-            "head_line": "<strong>Ca</strong>r"
-        },
-        {
-            "name": "Camera",
-            "head_line": "<strong>Ca</strong>mera"
-        },
-    ]
-}
+HTTP/1.1 204 No Content
 ```
-
-If the keyword is not found, it will return the following response:
-
-```
-HTTP/1.1 200 OK
-Content-Type: application/json;charset=UTF-8
-
-{
-    "result": [
-    ]
-}
-```
-
-The result value is an empty array.
 
 ###### Failure
 
-To be continuce.
+If there is a missing field, it will return the following request:
 
+```
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Validation failed",
+    "errors": [
+        {
+            "resource": "Skills",
+            "field": ["existing_equipment_index"],
+            "code": "missing_field"
+        }
+    ]
+}
+```
+
+If something wrong happens, it will return the following request:
+
+```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json;charset=UTF-8
+
+{
+    "message": "Unable to execute",
+    "errors": [
+        {
+           "code": "the_exceed_index_value"
+        }
+    ]
+}
+```
