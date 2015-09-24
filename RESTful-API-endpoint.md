@@ -1,6 +1,6 @@
 # DEPRECATED 
 
-**The latest RESTful API documentation, please go to [https://openisdm.github.io/VMS-API-doc]()
+**The latest RESTful API documentation, please go to [https://openisdm.github.io/VMS-API-doc]()**
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
