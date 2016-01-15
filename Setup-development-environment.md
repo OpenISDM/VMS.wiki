@@ -6,9 +6,24 @@ This section will describe how to setup a development environment by Homestead. 
 
 ### Install Virtualbox & Vagrant
 
-We mentioned that Homestead is an Vagrant box previously. Since Vagrant helps you manage virtual machine, you must install Virtualbox or VMWare. The document will demonstrate on Virtualbox.
+We mentioned that Homestead is an Vagrant box previously. Since Vagrant helps you manage virtual machine, you must install Virtualbox or VMWare. 
+
+The document will demonstrate on Virtualbox.
 
 Please download [Virtualbox 5.X](https://www.virtualbox.org/wiki/Downloads) and [Vagrant](https://www.vagrantup.com/downloads.html) for you operating system.
+
+### Prerequirements
+
+The development environment includes PHP 5.6 above or PHP 7, Git and Composer
+
+#### Install Composer
+
+On the terminal, use the following command is for installing Composer. Composer is a tool for managing PHP packages.
+
+```sh
+$ curl -sS https://getcomposer.org/installer | php
+$ mv composer.phar /usr/local/bin/composer
+```
 
 ### Install Homestead Vagrant Box
 
@@ -31,6 +46,11 @@ Once you have cloned the repository into home directory, execute the script file
 ```sh
 $ cd ~/Homestead
 $ bash init.sh
+```
+
+```sh
+$ composer global require laravel/homestead --dev
+$ composer global install
 ```
 
 ### Configure Homestead
