@@ -25,6 +25,20 @@ $ curl -sS https://getcomposer.org/installer | php
 $ mv composer.phar /usr/local/bin/composer
 ```
 
+#### Configure composer environment
+
+Open the `~/.bash_profile` to add the following content:
+
+```sh
+export PATH="~/.composer/vendor/bin:$PATH" 
+```
+
+Reload the script
+
+```sh
+$ source ~/.bash_profile
+```
+
 ### Install Homestead Vagrant Box
 
 After installing Virtualbox and Vagrant, you have to download the Homestead Vagrant box. 
@@ -55,31 +69,12 @@ $ composer global install
 
 ### Configure Homestead
 
-Once you have execute the `init.sh` script, it creates a `Homestead.yml` which is a Homestead configuration file in `~/.homestead`. 
-
-Use `homestead edit` command to open the `Homestead.yml` and edit it.
-
-#### Setting provider 
-
-If your virtual machine is virtualbox, set the `provider` into `virtualbox`:
-
-```
-provider: virtualbox
-```
-
 #### Generate and set SSH key
 
 First, you can generate SSH key pair. Once you have generated a SSH key, configure the public key path in `Homestead.yml`.
 
 ```sh
 $ ssh-keygen -t rsa -C "you@homestead"
-```
-
-Specify the public key path in the `authorize` property.
-
-```sh
-keys:
-    - ~/.ssh/id_rsa
 ```
 
 #### Clone source code
@@ -91,16 +86,14 @@ $ cd ~
 $ git clone git@github.com:USERNAME/VMS.git
 ```
 
-#### Configure shared folders
+#### Create a homestead.yaml
 
-The `folders` property is setting local (`map`) and homestead virtual machine (`to`) path for keeping in sync between them.
-
-```yaml
-folders:
-    - map: ~/VMS
-      to: /home/vagrant/VMS
-      type: "nfs"
+```sh
+$ homestead make
 ```
+
+It creates a `Homestead.yaml` file in the project. If you want to configure the Homestead, you have to edit the file.
+
 
 #### Configure Nginx sites
 
@@ -126,10 +119,10 @@ After setting the hosts file, make sure the `vms.app` domain name and IP are cor
 
 ### Launch Homestead
 
-Once you have configured Homestead, you can launch homestead virtual machine.
+Once you have configured Homestead, you can launch homestead virtual machine in your project.
 
 ```sh
-$ homestead up
+$ vagrant up
 ```
 
 ### Setup environment variables
