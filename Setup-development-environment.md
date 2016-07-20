@@ -1,8 +1,49 @@
-## Setup development environment
+## Docker
 
 ### Introduction
 
-This section will describe how to setup a development environment by Homestead. Homestead is an offical Vagrant box that provides you a Laravel development environment quickly.
+The section introduces to setup a development environment by Docker (1.12 above). It uses [Dockerfile](https://docs.docker.com/engine/reference/builder/) and [Docker Compose](https://docs.docker.com/compose/) to build the environment. The **Dockerfile** provides quick building Docker images and the **Docker Compose** simplys to launch Docker containers.
+
+
+### Installation for Windows (Docker Toolbox)
+
+#### Prerequirements
+
+Windows OS must disable the Hyper-v.
+
+#### Steps
+
+1. Please download Docker Toolbox 1.12 above from [https://github.com/docker/toolbox/releases](https://github.com/docker/toolbox/releases).
+
+2. Click to install the _DockerToolbox-XXX.exe_.
+
+3. Open the Docker Quickstart Terminal from desktop. (If you lauch at first time, it may take for a while.) ![](http://i.imgur.com/EQPCwyS.png)
+
+4. Clone the project from Github
+
+5. Go to the git repository on local
+
+6. Create a new `.env` file from `.env.example` and set correct environment variables 
+
+7. Execute `docker-compose build`
+
+9. Execute `docker-compose up -d`
+
+10. To make sure the Docker container is running, execute `docker-compose ps` and `docker ps`.
+You will see the following result:
+
+```
+  Name                 Command               State                        Ports
+----------------------------------------------------------------------------------------------------
+vms_web_1   /bin/bash -c /usr/bin/supe ...   Up      3306/tcp, 443/tcp, 6379/tcp, 0.0.0.0:80->80/tcp
+```
+
+
+## Homestead
+
+### Introduction
+
+This section will describe how to setup a development environment by Homestead. Homestead is an official Vagrant box that provides you a Laravel development environment quickly.
 
 ### Install Virtualbox & Vagrant
 
