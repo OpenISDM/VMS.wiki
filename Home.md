@@ -3,7 +3,7 @@
 
 ## Development guide
 
-* Software design
+* Overview
 * Application architecture
 * Requeust and response flow
 * Database schema, migration and model
