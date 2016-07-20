@@ -44,9 +44,29 @@ vms_web_1   /bin/bash -c /usr/bin/supe ...   Up      3306/tcp, 443/tcp, 6379/tcp
 ```
 
 ### FAQ
-**A: How to migrate the database in Docker container?**
+#### How to migrate the database in Docker container?
 
-Q: If you don't migrate the database, please execute `docker-compose exec web scripts/deploy.sh`
+**For Windows:**
+
+List running containers:
+```
+$ docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                             NAMES
+57610cb0b0c8        vms_web             "/bin/bash -c /usr/bi"   22 minutes ago      Up 22 minutes       443/tcp, 3306/tcp, 0.0.0.0:80->80/tcp, 6379/tcp   vms_web_1
+```
+
+Enter the container by `CONTAINER ID`:
+```
+$ docker exec -ti 576 bash
+root@57610cb0b0c8:/var/www/html/app# scripts/deploy.sh
+```
+
+**For Mac or Linux:**
+
+Run the following command in the git repository directory:
+```
+$ docker-compose exec web scripts/deploy.sh
+```
 
 ## Homestead
 
