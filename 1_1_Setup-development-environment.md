@@ -1,3 +1,7 @@
+# Overview
+
+There are two ways, [Docker](https://docs.docker.com/) and [Homestead](https://laravel.com/docs/5.2/homestead) to built the development environment.
+
 ## Docker
 
 ### Introduction
