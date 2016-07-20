@@ -57,7 +57,7 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 
 Enter the container by `CONTAINER ID`:
 ```
-$ docker exec -ti 576 bash
+$ docker exec -ti 57610cb0b0c8 bash
 root@57610cb0b0c8:/var/www/html/app# scripts/deploy.sh
 ```
 
