@@ -1,4 +1,4 @@
-## Setup environment
+## Installation guide
 
 ## Development guide
 
