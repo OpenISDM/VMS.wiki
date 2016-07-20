@@ -33,9 +33,9 @@ _(To Be Continued...)_
 
 3. Create a new `.env` file from `.env.example` in the repository and set correct environment variables 
 
-4. Execute `docker-compose build` in the git repository
+4. To build a new Docker image, Execute `docker-compose build` in the git repository. (If you already built the image, you can ignore this step)
 
-5. Execute `docker-compose up -d` in the git repository
+5. To launch a Docker container, execute `docker-compose up -d` in the git repository.
 
 6. To make sure the Docker container is running, execute `docker-compose ps` and `docker ps`.
 You will see the following result:
