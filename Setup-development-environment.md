@@ -19,15 +19,15 @@ Windows OS must disable the Hyper-v.
 
 3. Open the Docker Quickstart Terminal from desktop. (If you lauch at first time, it may take for a while.) ![](http://i.imgur.com/EQPCwyS.png)
 
-4. Clone the project from Github
+4. Clone the project from Github 
 
-5. Go to the git repository on local
+5. Go to the git repository on local directory: `cd VMS_GIT_REPOSITORY`
 
-6. Create a new `.env` file from `.env.example` and set correct environment variables 
+6. Create a new `.env` file from `.env.example` in the repository and set correct environment variables 
 
-7. Execute `docker-compose build`
+7. Execute `docker-compose build` in the git repository
 
-9. Execute `docker-compose up -d`
+9. Execute `docker-compose up -d` in the git repository
 
 10. To make sure the Docker container is running, execute `docker-compose ps` and `docker ps`.
 You will see the following result:
