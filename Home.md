@@ -1,5 +1,5 @@
 ## Installation guide
-* [Setup development envrionment](https://github.com/OpenISDM/VMS/wiki/Setup-development-environment)
+* [Setup development envrionment](https://github.com/OpenISDM/VMS/wiki/1_1_Setup-development-environment)
 
 ## Development guide
 
