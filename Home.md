@@ -3,7 +3,7 @@
 
 ## Development guide
 
-* Overview
+* [Overview](https://github.com/OpenISDM/VMS/wiki/2_1_Overview)
 * Application architecture
 * Requeust and response flow
 * Database schema, migration and model
