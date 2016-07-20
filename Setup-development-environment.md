@@ -26,7 +26,7 @@ Windows OS must disable the Hyper-v.
 
 1. Clone the project from Github 
 
-2. Go to the git repository on local directory: `cd VMS_GIT_REPOSITORY`
+2. Go to the git repository on local directory: `cd VMS_GIT_REPOSITORY_PATH`. (The `VMS_GIT_REPOSITORY_PATH` is the git repository location)
 
 3. Create a new `.env` file from `.env.example` in the repository and set correct environment variables 
 
