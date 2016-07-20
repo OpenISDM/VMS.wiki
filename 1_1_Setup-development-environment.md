@@ -43,6 +43,10 @@ You will see the following result:
 vms_web_1   /bin/bash -c /usr/bin/supe ...   Up      3306/tcp, 443/tcp, 6379/tcp, 0.0.0.0:80->80/tcp
 ```
 
+### Installation for Mac (Docker Toolbox)
+
+_(To Be Continued...)_
+
 ### FAQ
 #### How to migrate the database in Docker container?
 
