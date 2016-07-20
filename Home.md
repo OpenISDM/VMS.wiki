@@ -5,7 +5,7 @@
 * Software design
 * Application architecture
 * Requeust and response flow
-* Database migration & model
+* Database schema, migration and model
 * The request validation
 * Authentication and authorization
 * The transformation for JSON response
