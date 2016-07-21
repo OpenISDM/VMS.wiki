@@ -10,6 +10,6 @@
 * The request validation
 * Authentication and authorization
 * The transformation for JSON response
-* Configuration
+* [Configuration](https://github.com/OpenISDM/VMS/wiki/2_8_Configuration)
 * Code organization
 * Contribution
