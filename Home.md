@@ -12,4 +12,4 @@
 * The transformation for JSON response
 * [Configuration](https://github.com/OpenISDM/VMS/wiki/2_8_Configuration)
 * Code organization
-* Contribution
+* [Contribution](https://github.com/OpenISDM/VMS/wiki/2_10_Contribution)
