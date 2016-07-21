@@ -9,7 +9,7 @@ Docker is a container
 
 ### For Homestead
 
-Laravel provides Homestead to build a local development environment easily. You can get further information from the (Laravel Documentation](https://laravel.com/docs/5.2/homestead).
+Laravel provides Homestead to build a local development environment easily. You can get further information from the [Laravel Documentation](https://laravel.com/docs/5.2/homestead).
 
 ## Docker
 
