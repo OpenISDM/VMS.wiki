@@ -1,10 +1,15 @@
 # Overview
 
-There are two ways, [Docker](https://docs.docker.com/) and [Homestead](https://laravel.com/docs/5.2/homestead) to built the development environment. 
+There are two ways, [Docker](https://docs.docker.com/) and [Homestead](https://laravel.com/docs/5.2/homestead) to built the development environment. You can choose one of them to setup.
 
 ### For Docker
 
+Docker is a container
+[To be continue...]
+
 ### For Homestead
+
+Laravel provides Homestead to build a local development environment easily. You can get further information from the (Laravel Documentation](https://laravel.com/docs/5.2/homestead).
 
 ## Docker
 
@@ -69,14 +74,14 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 Enter the container by `CONTAINER ID`:
 ```
 $ docker exec -ti 57610cb0b0c8 bash
-root@57610cb0b0c8:/var/www/html/app# scripts/deploy.sh
+root@57610cb0b0c8:/var/www/html/app# composer install ; scripts/deploy.sh
 ```
 
 **For Mac or Linux:**
 
 Run the following command in the git repository directory:
 ```
-$ docker-compose exec web scripts/deploy.sh
+$ docker-compose exec web composer install ; scripts/deploy.sh
 ```
 
 ## Homestead
@@ -89,7 +94,7 @@ This section will describe how to setup a development environment by Homestead. 
 
 We mentioned that Homestead is an Vagrant box previously. Since Vagrant helps you manage virtual machine, you must install Virtualbox or VMWare. 
 
-The document will demonstrate on Virtualbox.
+Here it demonstrate on Virtualbox.
 
 Please download [Virtualbox 5.X](https://www.virtualbox.org/wiki/Downloads) and [Vagrant](https://www.vagrantup.com/downloads.html) for you operating system.
 
