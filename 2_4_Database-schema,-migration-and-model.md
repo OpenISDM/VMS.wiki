@@ -4,7 +4,7 @@ VMS backend uses relational database, like [MySQL](https://www.mysql.com/downloa
 
 The database schema defines in `database/migrations/` ([the directory](https://github.com/OpenISDM/VMS/tree/develop/database/migrations)). It helps `create`, `drop`, `alter` database tables by [Laravel Database Migration](https://laravel.com/docs/5.2/migrations).
 
-For example, The `volunteers` table is created by `database/migrations/2015_09_15_055905_create_volunteers_table.php`. The `up()` function contains the columns ,types and relation in `volunteers` table.
+For example, The `volunteers` table is created by `database/migrations/2015_09_15_055905_create_volunteers_table.php`. The `up()` function contains the columns, types and relation in `volunteers` table.
 
 ## Model
 
