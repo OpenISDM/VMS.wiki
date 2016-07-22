@@ -6,7 +6,7 @@ _Architecture diagram_
 ### View
 View provides navigation, rendering and submitting a request to the server.
 
-* **Navigation**: It helps users to go to correct page by links or menu and ensures that users can navigate to the views for which they are authorized.
+* **Navigation**: It helps users to go to correct page by links or menu and ensures that users can navigate to views for which they are authorized.
 * **Rendering**: 
 * **submitting a request**:
 
