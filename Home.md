@@ -4,7 +4,7 @@
 ## Development guide
 
 * [Overview](https://github.com/OpenISDM/VMS/wiki/2_1_Overview)
-* Application architecture
+* [Application architecture](https://github.com/OpenISDM/VMS/wiki/2_2_Application-architecture)
 * Requeust and response flow
 * [Database schema, migration and model](https://github.com/OpenISDM/VMS/wiki/2_4_Database-schema,-migration-and-model)
 * The request validation
