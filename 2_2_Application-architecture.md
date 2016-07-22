@@ -4,10 +4,10 @@ VMS is a web application which users access the **View** through browser. The br
 _Architecture diagram_
 
 ### View
-View provides navigation, rendering and submitting a request to the server.
+View provides navigation, rendering and submitting requests to the server.
 
 * **Navigation**: It helps users to go to correct page by links or menu and ensures that users can navigate to views for which they are authorized.
-* **Rendering**: 
-* **submitting a request**:
+* **Rendering**: It helps client render HTML. (eg. show messages for users)
+* **Submitting requests**: 
 
 ### HTTP routing
