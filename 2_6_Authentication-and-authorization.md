@@ -9,3 +9,42 @@ In `app/Services/JwtService.php` file, the `getToken()` method in `JwtService` c
 ### Retrieve user's identification by JWT
 
 In `app/Services/JwtService.php` file, if the token is validated, the `getVolunteer()` and `getUser()` method in `JwtService` class will return `Volunteer` model. Otherwise, it throws `AuthenticatedUserNotFoundException` or `JWTTokenNotFoundException`.
+
+
+## Authorization
+
+The authorization implements by [Laravel](https://laravel.com/docs/5.2/authorization) policies and `Gate`.
+
+### Policies
+
+The policies contain authorization logic which control the user's action for resource. You can find the detail in [Laravel Authorization - Policies section](https://laravel.com/docs/5.2/authorization#policies).
+
+Take `app/Policies/VolunteerEducationPolicy` as an example for authorization logic.
+
+There are two methods, `update()` and `delete()` for controlling user update and delete `Education` model. Because each `Education` model contains `volunteer_id` which means the `Education` belongs to a volunteer. It makes sure the equation between the `id` in `Volunteer` model  and the `volunteer_id` in `Education` model.
+
+```
+<?php
+
+namespace App\Policies;
+
+use App\Volunteer;
+use App\Education;
+
+class VolunteerEducationPolicy
+{
+    public function update(Volunteer $volunteer, Education $education)
+    {
+        // Make sure update action is able to be executed by owner
+        return $volunteer->id === $education->volunteer_id;
+    }
+
+    public function delete(Volunteer $volunteer, Education $education)
+    {
+        // Make sure delete action is able to be executed by owner
+        return $volunteer->id === $education->volunteer_id;
+    }
+}
+```
+
+### Gates
