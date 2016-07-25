@@ -4,7 +4,7 @@ The VMS backend uses [Composer](https://getcomposer.org/) for managing PHP depen
 
 ## Authentication
 
-## Authoriziation
+## Authorization
 
 ## Dependency packages
 
