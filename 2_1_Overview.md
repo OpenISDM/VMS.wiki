@@ -27,6 +27,12 @@ The package provides a transformation layer for JSON response. The _dingo/api_ a
 
 ### tymon/jwt-auth
 
-The package provides authentication with [JSON Web Token(JWT)](https://en.wikipedia.org/wiki/JSON_Web_Token).
+The package provides authentication via [JSON Web Token (JWT)](https://en.wikipedia.org/wiki/JSON_Web_Token).
+
+* Project: https://github.com/tymondesigns/jwt-auth
 
 ### barryvdh/laravel-cors
+
+The package provides [Cross-Origin Resource Sharing (CROS)](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) HTTP headers support.
+
+* Project: https://github.com/barryvdh/laravel-cors
