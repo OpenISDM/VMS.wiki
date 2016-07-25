@@ -144,4 +144,6 @@ As application encounters an exception, it should response an error message smoo
 
 Transformers helps output structural and consistent format to client. They exists in `app/Transformers/*.php`. All transformers inheritance `League\Fractal\TransformerAbstract` and include `transform()` method for returning the structural format.
 
-### Policies
+### [Policies](https://laravel.com/docs/5.2/authorization#policies)
+
+The policies are parts of authorization. It defines each user's action for resource in `app/Policies`.
