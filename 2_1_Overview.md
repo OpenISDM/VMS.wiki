@@ -1,3 +1,15 @@
 Volunteer management system (VMS) backend is built on [Laravel 5.2](https://laravel.com/docs/5.2) and PHP 5.6 above and implements by [Model-View-Controller](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) architecture. However, [VMS](https://github.com/OpenISDM/VMS) contains model and controller. The view is in [VMS-frontend](https://github.com/OpenISDM/VMS-frontend) repository. 
 
 The VMS backend uses [Composer](https://getcomposer.org/) for managing PHP dependencies. The `composer.json` defines the package dependencies. The `composer.lock` provides version specified. The more details about `composer.json` and `compose.lock` are in [Composer Basic usage](https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies).
+
+## Authentication
+
+## Authoriziation
+
+## Dependency packages
+
+### dingo/api
+
+### tymon/jwt-auth
+
+### barryvdh/laravel-cors
