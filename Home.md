@@ -5,7 +5,7 @@
 
 * [Overview](https://github.com/OpenISDM/VMS/wiki/2_1_Overview)
 * [Application architecture](https://github.com/OpenISDM/VMS/wiki/2_2_Application-architecture)
-* Requeust and response flow
+* [Requeust and response flow](https://github.com/OpenISDM/VMS/wiki/2_3_Requeust-and-response-flow)
 * [Database schema, migration and model](https://github.com/OpenISDM/VMS/wiki/2_4_Database-schema,-migration-and-model)
 * The request validation
 * Authentication and authorization
