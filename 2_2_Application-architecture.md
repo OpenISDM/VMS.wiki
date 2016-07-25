@@ -108,3 +108,38 @@ class CreateOrUpdateHyperlinksRequest extends AbstractJsonRequest
     }
 }
 ```
+
+### [Controllers](https://laravel.com/docs/5.2/controllers)
+
+Controller is invoked via HTTP routing for processing requests and handling logic. The Controllers are stored in `app/Http/Controllers` directory.
+
+Controller is able to type-hint dependencies on methods or constructor to obtain the instance. For example, the `store()` method type-hints `ExperienceRequest` class to get the instance.
+
+```
+class VolunteerExperienceController extends BaseAuthController
+{
+    public function store(ExperienceRequest $request)
+    {
+        // ingore
+        
+        $experience = new Experience($request->all());
+    }
+}
+```
+
+
+### [Models](https://laravel.com/docs/5.2/eloquent)
+
+Models provide a convenience way to work with database without writing SQL command. Each model corresponds with a table. For example, the `Volunteer` model corresponds with `volunteers` table. It also contains the relationship with other models.
+
+### [Query builders](https://laravel.com/docs/5.2/queries)
+
+Although, using Models to manipulate database is more convenience that writing SQL command, models lacks some features, like **LEFT JOIN**. Hence, Query builder provides interface to execute SQL command.
+
+### Exception handlers
+
+As application encounters an exception, it should response an error message smoothly. The exception handler implements by [Dingo API Exception Handler](https://github.com/dingo/api/wiki/Errors-And-Error-Responses#custom-exception-responses). It defines each exception response content and format in `app/Providers/ApiErrorHandlerServiceProvider.php`
+
+### Transformers
+
+### Policies
