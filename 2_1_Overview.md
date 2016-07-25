@@ -4,9 +4,11 @@ The VMS backend uses [Composer](https://getcomposer.org/) for managing PHP depen
 
 ## Authentication
 
-VMS uses username and password for authentication. After a client logins, the client gets a validated token from VMS backend. The token is generating via [JSON Web Token (JWT)](https://en.wikipedia.org/wiki/JSON_Web_Token). The client will send a request to [protected endpoints](https://github.com/OpenISDM/VMS/blob/develop/app/Http/routes.php) with the token. The HTTP middleware `api.auth` which is defined by [Dingo API Authentication](https://github.com/dingo/api/wiki/Authentication) validates the token. In addition, the token is able to get the client's identification via `getVolunteer()` or `getUser()` in `App\Services\JwtService` class. 
+VMS uses username and password for authentication. After a client logins, the client gets a validated token which is generated via [JSON Web Token (JWT)](https://en.wikipedia.org/wiki/JSON_Web_Token) from VMS backend. The client will send a request to [protected endpoints](https://github.com/OpenISDM/VMS/blob/develop/app/Http/routes.php) with the token. The HTTP middleware `api.auth` which is defined by [Dingo API Authentication](https://github.com/dingo/api/wiki/Authentication) validates the token. In addition, the token is able to get the client's identification via `getVolunteer()` or `getUser()` in `App\Services\JwtService` class. 
 
 ## Authorization
+
+VMS provides authorization to allow or restrict users to access resource. For example, a user creates a project, only the user is able to update/delete the project.
 
 ## Dependency packages
 
