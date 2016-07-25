@@ -146,4 +146,4 @@ Transformers helps output structural and consistent format to client. They exist
 
 ### [Policies](https://laravel.com/docs/5.2/authorization#policies)
 
-The policies are parts of authorization. It controls each user's action for resource in `app/Policies`.
+The policies are parts of authorization. It controls each user's action for resource.
