@@ -43,3 +43,5 @@ class VolunteerRegistrationRequest extends AbstractJsonRequest
     }
 }
 ```
+
+There are avaliable rules in [Laravel Documentation](https://laravel.com/docs/5.2/validation#available-validation-rules).
