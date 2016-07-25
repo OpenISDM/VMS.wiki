@@ -12,7 +12,7 @@ View provides navigation, rendering and submitting requests to the server.
 
 ### HTTP routing
 
-HTTP routing tells VMS the URIs it should respond to and give it the controller to call when that URI is requested. It supports to version RESTful API and register middlewares in routes for filtering request before entering controllers.
+HTTP routing tells VMS the URIs it should respond to and give it the controller to call when that URI is requested. It supports to versionize RESTful API and register middlewares in routes for filtering request before entering controllers.
 
 All routes are defined in `app/Http/routes.php` file. It uses [Dingo API](https://github.com/dingo/api/wiki/Creating-API-Endpoints) for grouping and creating endpoints.
 
