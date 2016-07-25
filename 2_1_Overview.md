@@ -14,17 +14,19 @@ VMS provides authorization to allow or restrict users to access resource. For ex
 
 ### dingo/api
 
-The packages provides to build RESTful API, including JSON response with Transformer, API versioning.
+The package provides to build RESTful API, including JSON response with Transformer, API versioning and so on.
 
-Project: [https://github.com/dingo/api](https://github.com/dingo/api)
+* Project: https://github.com/dingo/api
 
 ### thephpleague/fractal
 
-The packages provides a transformation layer for JSON response. The _dingo/api_ also uses the package.
+The package provides a transformation layer for JSON response. The _dingo/api_ also uses the package.
 
-Project: [https://github.com/thephpleague/fractal]
-Documentation: [http://fractal.thephpleague.com/]
+* Project: https://github.com/thephpleague/fractal
+* Documentation: http://fractal.thephpleague.com/
 
 ### tymon/jwt-auth
+
+The package provides authentication with [JSON Web Token(JWT)](https://en.wikipedia.org/wiki/JSON_Web_Token).
 
 ### barryvdh/laravel-cors
