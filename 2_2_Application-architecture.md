@@ -16,6 +16,39 @@ HTTP routing tells VMS the URIs it should respond to and give it the controller 
 
 All routes are defined in `app/Http/routes.php` file. It uses [Dingo API](https://github.com/dingo/api/wiki/Creating-API-Endpoints) for grouping and creating endpoints.
 
+For example, VMS uses the following routing features from Dingo API.
+
+* **Versionizing the RESTful API**: `$api->version()`
+* **Grouping endpoints**: `$api->group()`
+* **Creating endpoints**: `$api->post()`, `$api->get()` and so on. 
+
+```
+<?php
+
+// ingore 
+
+$api = app('Dingo\Api\Routing\Router');
+
+// Version 1.0
+$api->version('v1.0', function ($api) {
+
+    $api->group(['middleware' => ['check.header']], function ($api) {
+
+        // Register
+        $api->post('register', 'App\Http\Controllers\Api\V1_0\VolunteerAuthController@register');
+        
+    });
+
+    $api->group(['middleware' => ['check.header', 'api.auth']], function ($api) {
+
+        // Retrive volunteer's profile
+        $api->get('users/me', 'App\Http\Controllers\Api\V1_0\VolunteerProfileController@showMe');
+
+    });
+
+});
+```
+
 ### HTTP middleware
 
 HTTP middleware is responsible for filtering HTTP request. For example, before a request enters the `Closure`, the `check.header` middleware which is defined in `app/Http/Kernel.php` checks the HTTP headers. If the HTTP headers is not validated, the middleware will responses a error message to client.
