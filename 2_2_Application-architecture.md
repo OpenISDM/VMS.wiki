@@ -7,7 +7,22 @@ _Architecture diagram_
 View provides navigation, rendering and submitting requests to the server.
 
 * **Navigation**: It helps users to go to correct page by links or menu and ensures that users can navigate to views for which they are authorized.
-* **Rendering**: It helps client render HTML. (eg. show messages for users)
-* **Submitting requests**: 
+* **Submitting requests**: It helps send requests to server.
+* **Rendering**: It helps client render HTML, display response from server and localize UI. (eg. show messages for users)
 
 ### HTTP routing
+
+HTTP routing tells VMS the URIs it should respond to and give it the controller to call when that URI is requested. It supports to version RESTful API and register middlewares in routes for filtering request before entering controllers.
+
+All routes are defined in `app/Http/routes.php` file. It uses [Dingo API](https://github.com/dingo/api/wiki/Creating-API-Endpoints) for grouping and creating endpoints.
+
+### HTTP middleware
+
+HTTP middleware is responsible for filtering HTTP request. For example, before a request enters the `Closure`, the `check.header` middleware which is defined in `app/Http/Kernel.php` checks the HTTP headers. If the HTTP headers is not validated, the middleware will responses a error message to client.
+
+```
+$api->group(['middleware' => ['check.header']], function ($api) {
+
+});
+```
+
