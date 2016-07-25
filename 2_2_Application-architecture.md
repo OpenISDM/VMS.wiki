@@ -26,3 +26,52 @@ $api->group(['middleware' => ['check.header']], function ($api) {
 });
 ```
 
+### HTTP request
+
+[HTTP request](https://laravel.com/docs/5.2/requests#retrieving-input) helps retrieve input data. Furthermore, it supports [authorization](https://laravel.com/docs/5.2/authorization#within-form-requests) and [input validation](https://laravel.com/docs/5.2/validation#form-request-validation) by creating a request class. 
+
+For example, in `app/Http/Requests/Api/V1_0/CreateOrUpdateHyperlinksRequest.php` class, the class contains `authorize()` and `rules()` for checking if the user has authorized to update the in the project or not and defining the validation rules respectively.
+
+```
+<?php
+
+namespace App\Http\Requests\Api\V1_0;
+
+use App\Http\Requests\AbstractJsonRequest;
+use App\Project;
+use Gate;
+
+class CreateOrUpdateHyperlinksRequest extends AbstractJsonRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     *
+     * @return bool
+     */
+    public function authorize()
+    {
+        $projectId = $this->route('projectId');
+
+        $project = Project::findOrFail($projectId);
+
+        return Gate::allows('update', $project);
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules()
+    {
+        return [
+            'create.*.name'=> 'required',
+            'create.*.link' => 'required|url',
+            'update' => 'array',
+            'update.*.id' => 'required|exists:hyperlinks,id',
+            'update.*.name' => 'required',
+            'update.*.link' => 'required|url'
+        ];
+    }
+}
+```
