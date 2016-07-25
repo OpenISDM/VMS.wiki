@@ -30,7 +30,7 @@ $api->group(['middleware' => ['check.header']], function ($api) {
 
 [HTTP request](https://laravel.com/docs/5.2/requests#retrieving-input) helps retrieve input data. Furthermore, it supports [authorization](https://laravel.com/docs/5.2/authorization#within-form-requests) and [input validation](https://laravel.com/docs/5.2/validation#form-request-validation) by creating a request class. 
 
-For example, in `app/Http/Requests/Api/V1_0/CreateOrUpdateHyperlinksRequest.php` class, the class contains `authorize()` and `rules()` for checking if the user has authorized to update the in the project or not and defining the validation rules respectively.
+For example, in `app/Http/Requests/Api/V1_0/CreateOrUpdateHyperlinksRequest.php` class, the class contains `authorize()` and `rules()` for checking if the user has authorized to create/update the hyperlinks in the project or not and defining the validation rules respectively.
 
 ```
 <?php
