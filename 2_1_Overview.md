@@ -8,7 +8,7 @@ VMS uses username and password for authentication. After a client logins, the cl
 
 ## Authorization
 
-VMS provides authorization to allow or restrict users to access resource. For example, a user creates a project, only the user is able to update/delete the project.
+VMS provides authorization to allow or restrict users to access resource. For example, a user creates a project, only the user is able to update/delete the project. The authorization mechanism is implemented by [Laravel Authorization] with policies and `Gate`.
 
 ## Dependency packages
 
