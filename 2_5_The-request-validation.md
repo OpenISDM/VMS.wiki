@@ -1,4 +1,4 @@
-VMS receives a request in JSON format from a client. There is a `rules()` method for defining the validation rules. The `rules()` is invoked to check request format before entering a controller.
+VMS receives a request in JSON format from a client. There is a `rules()` method for defining the validation rules. The `rules()` is applied to check request format before entering a controller.
 
 For example, the following class is for volunteer registration. The `rules()` defines the format in `Array` type. It contracts `username` value must exists, not existing in `volunteers` table and the maximum length is 255.
 ```
