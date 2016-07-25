@@ -142,4 +142,6 @@ As application encounters an exception, it should response an error message smoo
 
 ### Transformers
 
+Transformers helps output structural and consistent format to client. They exists in `app/Transformers/*.php`. All transformers inheritance `League\Fractal\TransformerAbstract` and include `transform()` method for returning the structural format.
+
 ### Policies
