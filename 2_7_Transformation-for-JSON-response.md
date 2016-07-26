@@ -80,3 +80,22 @@ class ProjectTransformer extends TransformerAbstract
 There are two ways to send response to client. One is implemented by [HTTP JSON response in Laravel](https://laravel.com/docs/5.2/responses#json-responses). The other is implemented by [Dingo API responses](https://github.com/dingo/api/wiki/Responses).
 
 Here we use Dingo API responses to introduce.
+
+The `Project` model instance is got by project id. It uses [Response builder](https://github.com/dingo/api/wiki/Responses#response-builder) in Dingo API to return the response to client. 
+
+```
+class ProjectController extends BaseAuthController
+{
+    public function show($id)
+    {
+        // Get the project model by $id
+        $project = Project::findOrFail($id);
+
+        // Ignore...
+
+        return $this->response
+                    ->item($project, new ProjectTransformer)
+                    ->addMeta('role', $this->getRoleInProject($user, $project));
+    }
+}
+```
