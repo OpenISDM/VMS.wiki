@@ -47,4 +47,30 @@ class VolunteerEducationPolicy
 }
 ```
 
-### Gates
+### [Gate](https://laravel.com/docs/5.2/authorization#via-the-gate-facade)
+
+Gate has `check()`, `allows()` and `denies()` methods for checking if the user has abilities to access certain resource.
+
+For example, in `app/Http/Controllers/Api/V1_0/VolunteerEducationController.php` file, a `update()` method in `VolunteerEducationController` updates an `Education` model by education's id. Since, each `Education` model MUST be updated by the user who has it. It use the `Gate:denies()` to check if the user is able to update the `Education` model or not. 
+
+The `Gate` receives the `update` action with `Education` model, and it calls `App\Policies\VolunteerEducationPolicy::update()` and passes the `Volunteer` model automatically.
+
+```
+class VolunteerEducationController extends BaseAuthController
+{
+    public function update(UpdateEducationRequest $request)
+    {
+        $education = Education::findOrFail($request->input('id'));
+
+        // Check the App\Policies\VolunteerEducationPolicy::update()
+        if (Gate::denies('update', $education)) {
+            // Forbidden to update
+            throw new AccessDeniedException();
+        }
+
+        $education->update($request->except('id'));
+
+        return response()->json(null, 204);
+    }
+}
+
