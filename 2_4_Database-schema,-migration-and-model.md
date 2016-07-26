@@ -31,9 +31,9 @@ The `Volunteer` model represents a volunteer. It also stores user's credentials 
 
 The `Project` model represents a crowdsourcing project which project managers (`Volunteer` model) manage and volunteers attend. 
 
-* The `name` and `description` fields provide useful information for volunteers.
-* The `is_published` field controls if the project is viewable by volunteers or not.
-* The `permission` defines whom are able to view the project.
+* `name` and `description`: It provides useful information for volunteers.
+* `is_published`: It controls if the project is viewable by volunteers or not.
+* `permission`: It defines whom are able to view the project.
 
 #### Relationships
 
@@ -45,6 +45,16 @@ The `Project` model represents a crowdsourcing project which project managers (`
 ### ProjectCustomField Model
 
 #### Purpose
+
+The `ProjectCustomField` model represents a custom field in a project. It includes the following main fields:
+
+* `name`: The custom field name displays for volunteer's.
+* `description`: The description of the custom field.
+* `required`: It defines if the custom field is mandatory or not.
+* `type`: The custom field type is defined in `custom_field_type` in `config/constants.php` and the value **MUST** be one of the `custom_field_type.*.number`
+* `is_published`: It controls the visibility of the custom field.
+* `metadata`: It stores the serialization of the `custom_field_type.*.metadata`. For example, the `App\CustomField\RadioButtonMetadata` class provides the options in radio button.
+* `order`: The sequence of the custom field.
 
 #### Relationships
 
