@@ -1,4 +1,4 @@
-VMS backend uses relational database, like [MySQL](https://www.mysql.com/downloads/) and [MariaDB](https://mariadb.org/) for storing data.
+VMS backend uses a relational database, like [MySQL](https://www.mysql.com/downloads/) and [MariaDB](https://mariadb.org/) for storing data.
 
 ## Database Schema and Migration
 
