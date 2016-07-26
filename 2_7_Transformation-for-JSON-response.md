@@ -1,8 +1,10 @@
-There is a transformation layer in VMS for transforming data into an array consistently and including nested relationship with other resource.
+There is a transformation layer in VMS for transforming data into an array consistently and including nested relationship with other resource. It uses [Fractal](http://fractal.thephpleague.com/) to implement the transformation.
 
 The transformation layer includes transformers which are stored in `app/Transformers/`. Each transformer MUST inheritance `League\Fractal\TransformerAbstract` class and implement `transform()` which takes raw data and returns it into an `Array`.
 
 ## Creating a transformer
+
+In Fractal, there is a [section](http://fractal.thephpleague.com/transformers/) to describe the transformer implementation.
 
 For example, add a `app/Transformers/ProjectTransformer.php` file.
 
@@ -27,8 +29,50 @@ class ProjectTransformer extends TransformerAbstract
 }
 ```
 
-If you would like to add nested relationship, like the project managers and project hyperlinks.
+### Default including data
 
+If you would like to add nested relationship in transformer defaultly, like the project managers and project hyperlinks, the `$defaultIncludes` MUST be assigned in array and the elements are the relationship method names.
 
+For example, the `Project` model has `hyperlinks()` and `managers()` for relationship with other models. They should be assigned into `$defaultIncludes` array and create `includeXXX()` method (_XXX means the relationship method name_), like `includeManagers()` and `includeHyperlinks()` methods.
+
+```
+<?php
+
+namespace App\Transformers;
+
+use League\Fractal\TransformerAbstract;
+use App\Project;
+use App\Transformers\ManagerTransformer;
+use App\Transformers\ProjectHyperlinkTransformer;
+
+class ProjectTransformer extends TransformerAbstract
+{
+    protected $defaultIncludes = [
+        'managers',
+        'hyperlinks'
+    ];
+
+    public function transform(Project $project)
+    {
+        $item = $project->toArray();
+
+        return $item;
+    }
+
+    public function includeManagers(Project $project)
+    {
+        $managerCollection = $project->managers()->get();
+
+        return $this->collection($managerCollection, new ManagerTransformer);
+    }
+
+    public function includeHyperlinks(Project $project)
+    {
+        $hyperlinkCollection = $project->hyperlinks()->get();
+
+        return $this->collection($hyperlinkCollection, new ProjectHyperlinkTransformer);
+    }
+}
+```
 
 ## Send transformed data as a JSON response
