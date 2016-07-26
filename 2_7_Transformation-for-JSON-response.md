@@ -1,0 +1,1 @@
+There is a transformation layer in VMS for transforming data into an array consistently and including nested relationship with other resource. 
