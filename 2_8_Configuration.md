@@ -4,6 +4,15 @@ The configuration provides changing setting for system administrator without mod
 
 The configuration file is used by VMS project.
 
+It contains the following settings.
+
+* `frontendHost`
+* `emailVerificationExpired`
+* `avatarRootPath`
+* `avatarHost`
+* `emailVerificationUrl`
+* `passwordResetUrl`
+
 ## api.php
 
 This configuration file is used by [Dingo API packages](https://github.com/dingo/api/wiki/Configuration). It configures the Dingo API functions, like response transformation and request format.
