@@ -8,7 +8,7 @@ For example, The `volunteers` table is created by `database/migrations/2015_09_1
 
 ## Model
 
-Model implements by [Laravel Eloquent ORM](https://laravel.com/docs/5.2/eloquent) for manipulating the database. Each table has a corresponding Model which **MUST** inherits `Illuminate\Database\Eloquent\Model` and **MAY** defines the relationship with other models/tables. Models exists in `app/*.php`, like `Volunteer.php`
+Model implements by [Laravel Eloquent ORM](https://laravel.com/docs/5.2/eloquent) for manipulating the database. Each table has a corresponding Model which **MUST** inherits `Illuminate\Database\Eloquent\Model` and **MAY** defines the relationship with other models/tables. Models exists in `app/*.php`, like `app/Volunteer.php`
 
 ### Volunteer (or User) Model
 
