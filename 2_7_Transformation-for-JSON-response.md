@@ -4,3 +4,4 @@ The transformation layer includes transformers which are stored in `app/Transfor
 
 ## Creating a transformer
 
+## Send transformed data as a JSON response
