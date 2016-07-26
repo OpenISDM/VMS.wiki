@@ -14,7 +14,16 @@ Model implements by [Laravel Eloquent ORM](https://laravel.com/docs/5.2/eloquent
 
 #### Purpose
 
+The `Volunteer` model represents a volunteer. It also stores user's credentials including `username` and hashed `password` for authentication. The `is_actived` and `is_locked` mean that the volunteer was verified by email or locked.
+
 #### Relationships
+
+* `City`: The volunteer lives in a city.
+* `VerificationCode`: The verification code belongs to the volunteer for email verification.
+* `Skill`: The volunteer has skills.
+* `Education`: The volunteer's educations.
+* `Experience`: The volunteer's experience.
+* `Project`: There are two relationships with `Project` including that the project is managed by the volunteer and the volunteer attends the project.
 
 ### Project Model
 
