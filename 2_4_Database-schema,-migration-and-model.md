@@ -44,6 +44,16 @@ The `Project` model represents a crowdsourcing project which project managers (`
 
 ### ProjectCustomField Model
 
+#### Purpose
+
+#### Relationships
+
+### MemberCustomFieldData Model
+
+#### Purpose
+
+#### Relationships
+
 ### ApiKey Model
 
 #### Purpose
