@@ -76,3 +76,7 @@ class ProjectTransformer extends TransformerAbstract
 ```
 
 ## Send transformed data as a JSON response
+
+There are two ways to send response to client. One is implemented by [HTTP JSON response in Laravel](https://laravel.com/docs/5.2/responses#json-responses). The other is implemented by [Dingo API responses](https://github.com/dingo/api/wiki/Responses).
+
+Here we use Dingo API responses to introduce.
