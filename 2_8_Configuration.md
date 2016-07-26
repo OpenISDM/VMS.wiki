@@ -6,12 +6,12 @@ The configuration file is used by VMS project.
 
 It contains the following settings.
 
-* `frontendHost`
-* `emailVerificationExpired`
-* `avatarRootPath`
-* `avatarHost`
-* `emailVerificationUrl`
-* `passwordResetUrl`
+* `frontendHost`: The frontend host URL. Example, `https://openisdm.github.io/volunteer`
+* `emailVerificationExpired`: The email verification code expired time in hours.
+* `avatarRootPath`: The avatar image's stored path.
+* `avatarHost`: The avatar image's store host URL.
+* `emailVerificationUrl`: The email verification URL.
+* `passwordResetUrl`: The password resetting URL.
 
 ## api.php
 
