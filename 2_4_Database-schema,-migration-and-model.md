@@ -60,6 +60,9 @@ The `ProjectCustomField` model represents a custom field in a project. It includ
 
 #### Relationships
 
+* `Project`: It defines that the custom field belongs to `Project` model.
+* `MemberCustomFieldData`: It defines the relationship between data from that project members input and custom field.
+
 ### MemberCustomFieldData Model
 
 #### Purpose
