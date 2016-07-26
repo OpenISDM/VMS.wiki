@@ -31,6 +31,8 @@ The `Volunteer` model represents a volunteer. It also stores user's credentials 
 
 The `Project` model represents a crowdsourcing project which project managers (`Volunteer` model) manage and volunteers attend. 
 
+It includes the following main fields:
+
 * `name` and `description`: It provides useful information for volunteers.
 * `is_published`: It controls if the project is viewable by volunteers or not.
 * `permission`: It defines whom are able to view the project.
