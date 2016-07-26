@@ -9,7 +9,7 @@
 * [Database schema, migration and model](https://github.com/OpenISDM/VMS/wiki/2_4_Database-schema,-migration-and-model)
 * [Request validation](https://github.com/OpenISDM/VMS/wiki/2_5_Request-validation)
 * [Authentication and authorization](https://github.com/OpenISDM/VMS/wiki/2_6_Authentication-and-authorization)
-* Transformation for JSON response
+* [Transformation for JSON response](https://github.com/OpenISDM/VMS/wiki/2_7_Transformation-for-JSON-response)
 * [Configuration](https://github.com/OpenISDM/VMS/wiki/2_8_Configuration)
 * Code organization
 * [Contribution](https://github.com/OpenISDM/VMS/wiki/2_10_Contribution)
