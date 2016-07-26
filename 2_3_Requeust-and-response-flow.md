@@ -2,7 +2,9 @@ The following figure illustrates how VMS process client's request and response t
 
 ![architecture flow](http://i.imgur.com/iKl32e3.png)
 
-The client (view) sends a request in JSON format to VMS, according to HTTP method and URL which are defined in `app/Http/routes.php`, **HTTP Routing** routes the request to a corresponding method in a controller. If any **HTTP Middleware** is registered on a routing, the middleware will be invoked to filter request. For example, there is a middleware `\Tymon\JWTAuth\Middleware\GetUserFromToken` for checking the authentication token in a request.
+The client (view) sends a request in JSON format to VMS, according to HTTP method and URL which are defined in `app/Http/routes.php`, **HTTP Routing** routes the request to a corresponding method in a controller. 
+
+If any **HTTP Middleware** is registered on a routing, the middleware will be invoked to filter request. For example, there is a middleware `\Tymon\JWTAuth\Middleware\GetUserFromToken` for checking the authentication token in a request.
 
 Next, before entering a controller, if there is a **HTTP request** dependency injection on a controller, the request will be created and called. Since the request may contain request validation logic and authorization control, it avoids fat controllers and duplicated code in controllers. 
 
