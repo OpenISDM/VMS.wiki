@@ -29,7 +29,18 @@ The `Volunteer` model represents a volunteer. It also stores user's credentials 
 
 #### Purpose
 
+The `Project` model represents a crowdsourcing project which project managers (`Volunteer` model) manage and volunteers attend. 
+
+* The `name` and `description` fields provide useful information for volunteers.
+* The `is_published` field controls if the project is viewable by volunteers or not.
+* The `permission` defines whom are able to view the project.
+
 #### Relationships
+
+* `Hyperlink`: The hyperlinks are shown in the project for volunteers.
+* `Volunteer`: There are two relationships with `Volunteer` model including project managers and project members. They are defined in `managers()` and `members()`.
+* `ProjectCustomField`: VMS makes project managers create custom fields in the project for recording more information about project members flexibly.
+* `MemberCustomFieldData`: Project members input the custom field data in the project. The relationship with `MemberCustomFieldData` is through `ProjectCustomField` by foreign keys.
 
 ### ApiKey Model
 
