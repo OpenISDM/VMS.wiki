@@ -11,6 +11,6 @@
 * [Authentication and authorization](https://github.com/OpenISDM/VMS/wiki/2_6_Authentication-and-authorization)
 * [Transformation for JSON response](https://github.com/OpenISDM/VMS/wiki/2_7_Transformation-for-JSON-response)
 * [Configuration](https://github.com/OpenISDM/VMS/wiki/2_8_Configuration)
-* [Crowdsourcing project management]()
+* [Crowdsourcing project management](https://github.com/OpenISDM/VMS/wiki/2_9_Crowdsourcing-project-management)
 * [Code organization](https://github.com/OpenISDM/VMS/wiki/2_9_Code-organization)
 * [Contribution](https://github.com/OpenISDM/VMS/wiki/2_10_Contribution)
