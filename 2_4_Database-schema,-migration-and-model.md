@@ -67,6 +67,12 @@ The `ProjectCustomField` model represents a custom field in a project. It includ
 
 #### Purpose
 
+The `MemberCustomFieldData` model represents project members' input data.
+
+The main fields include:
+
+* `data`: The input data from project member is serialized via `Payload` class 
+
 #### Relationships
 
 ### ApiKey Model
