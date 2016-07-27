@@ -12,5 +12,5 @@
 * [Transformation for JSON response](https://github.com/OpenISDM/VMS/wiki/2_7_Transformation-for-JSON-response)
 * [Configuration](https://github.com/OpenISDM/VMS/wiki/2_8_Configuration)
 * [Crowdsourcing project management](https://github.com/OpenISDM/VMS/wiki/2_9_Crowdsourcing-project-management)
-* [Code organization](https://github.com/OpenISDM/VMS/wiki/2_9_Code-organization)
-* [Contribution](https://github.com/OpenISDM/VMS/wiki/2_10_Contribution)
+* [Code organization](https://github.com/OpenISDM/VMS/wiki/2_10_Code-organization)
+* [Contribution](https://github.com/OpenISDM/VMS/wiki/2_11_Contribution)
