@@ -71,9 +71,12 @@ The `MemberCustomFieldData` model represents project members' input data.
 
 The main fields include:
 
-* `data`: The input data from project member is serialized via `Payload` class 
+* `data`: The input data from project member is serialized via `Payload` class.
 
 #### Relationships
+
+* `ProjectCustomField`: Each `MemberCustomFieldData` model corresponds to `ProjectCustomField` model. It represents the meaning of the data. 
+* `ProjectMember`: The relationship represents that the data belongs to project member.
 
 ### ApiKey Model
 
