@@ -1,10 +1,9 @@
 # Overview
 
-There are two ways, [Docker](https://docs.docker.com/) and [Homestead](https://laravel.com/docs/5.2/homestead) to built the development environment. You can choose one of them to setup.
+There are two ways that we recommend to built the development environment, [Docker](https://docs.docker.com/) and [Homestead](https://laravel.com/docs/5.2/homestead). You can choose one of them to setup.
 
 ### For Docker
 
-Docker is a container
 [To be continue...]
 
 ### For Homestead
