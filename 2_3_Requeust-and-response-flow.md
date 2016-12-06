@@ -10,7 +10,7 @@ Next, before entering a controller, if there is a **HTTP request** dependency in
 
 A request implements `authorize()`<sup>[1](#references)</sup> and `rules()`<sup>[2](#references)</sup> methods. The `authorize()` calls **Policies** via `Gate` and returns `true` or `false` for determining whether the request is authorized or not. The `rules()` returns the validation rules <sup>[3](#references)</sup> in `array` type.
 
-After that, a controller retrieves input data from requests and manipulate **Models** for work with database. If the model data should be sent a response to client, it will be passed to **Transformers** in order to transform from object to `array` as JSON response.
+After that, a controller retrieves input data from requests and manipulate **Models** for work with database. If the model data should be sent as a response to the client, it will be passed to **Transformers** in order to transform from object to `array` as JSON response.
 
 ### Reference
 
